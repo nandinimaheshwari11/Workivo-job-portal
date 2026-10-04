@@ -1,6 +1,6 @@
-import LandingPage from "./components/LandingPage";
-
+import RegisterC from "./components/RegisterC";
+import LoginC from "./components/LoginC";
 function App() {
-  return <LandingPage />;
+  return <LoginC />;
 }
 export default App;

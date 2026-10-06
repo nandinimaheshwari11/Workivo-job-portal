@@ -1,4 +1,4 @@
-import { User, Lock, Eye } from "lucide-react";
+import { Mail, Lock, Eye } from "lucide-react";
 
 function LoginC() {
   return (
@@ -7,19 +7,22 @@ function LoginC() {
         <h2 className="text-4xl font-bold text-blue-700 sm:text-5xl">
           Welcome to Workivo
         </h2>
+        <h3 className="mt-2 text-2xl font-bold text-blue-500 sm:text-3xl">
+          Candidate Login
+        </h3>
       </div>
       {/*form*/}
       <form className="mx-auto mt-6 sm:max-w-xl">
         {/*username*/}
         <div>
           <label className="text-lg font-bold text-blue-950">
-            username<span className="text-blue-600"></span>*
+            email<span className="text-blue-600"></span>*
           </label>
           <div className="mt-2 flex h-12 items-center rounded-lg border border-blue-200 bg-white px-5 ">
-            <User className="h-5 w-6  text-slate-400" />
+            <Mail className="h-5 w-6  text-slate-400" />
             <input
-              type="text"
-              placeholder="username"
+              type="email"
+              placeholder="Email Id"
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
             />
           </div>
@@ -37,6 +40,14 @@ function LoginC() {
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
             />
             <Eye className="h-7 w-7 cursor-pointer text-slate-400" />
+          </div>
+          <div className="mt-3 flex justify-end">
+            <button
+              type="button"
+              className="text-sm font-semibold text-blue-600 hover:underline"
+            >
+              Forgot Password?
+            </button>
           </div>
         </div>
         {/*Login*/}

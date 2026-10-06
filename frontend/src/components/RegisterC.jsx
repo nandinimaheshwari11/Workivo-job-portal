@@ -2,23 +2,23 @@ import { User, Mail, Lock, Eye } from "lucide-react";
 
 function RegisterC() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#f7fbff] px-4 py-4">
-      <div className="mt-12 text-center">
+    <div className="bg-[#f7fbff] px-3 py-3">
+      <div className="mt-8 text-center">
         <h2 className="text-4xl font-bold text-blue-700 sm:text-5xl">
           Create Your Account in Workivo
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-500 sm:text-xl">
+        <p className="mx-auto mt-2 max-w-2xl text-lg leading-8 text-slate-500 sm:text-xl">
           Join Workivo as a candidate and take the next step in your carrer
         </p>
       </div>
       {/*form*/}
-      <form className="mx-auto mt-6 sm:max-w-xl">
+      <form className="mt-2 ">
         {/*username*/}
         <div>
           <label className="text-lg font-bold text-blue-950">
             username<span className="text-blue-600"></span>*
           </label>
-          <div className="mt-2 flex h-12 items-center rounded-lg border border-blue-200 bg-white px-5 ">
+          <div className="mt-2 flex h-12 items-center rounded-lg border border-blue-200 bg-white px-4 ">
             <User className="h-5 w-6  text-slate-400" />
             <input
               type="text"
@@ -36,8 +36,27 @@ function RegisterC() {
             <Mail className="h-5 w-6  text-slate-400" />
             <input
               type="email"
-              placeholder="email address"
+              placeholder="Email Id"
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
+            />
+          </div>
+        </div>
+        {/*Profile Picture */}
+        <div className="mt-4">
+          <label className="mt-2 text-lg font-bold text-blue-950">
+            Profile Picture*
+          </label>
+
+          <div className="mt-3 rounded-lg border border-blue-200 bg-white px-2 py-2">
+            <input
+              type="file"
+              accept="image/*"
+              className="w-full text-sm text-slate-500
+                 file:mr-4 file:rounded-lg
+                 file:border-0 file:bg-blue-600
+                 file:px-2 file:py-2
+                 file:font-semibold file:text-white
+                 hover:file:bg-blue-700"
             />
           </div>
         </div>
@@ -59,12 +78,12 @@ function RegisterC() {
         {/*SignUp*/}
         <button
           type="sumbit"
-          className="mt-10 flesx h-10 w-full items-center justify-center gap-4 rounded-lg bg-blue-600 text-xl font-bold text-white reansition hover:bg-blue-700"
+          className="mt-8 flesx h-10 w-full items-center justify-center gap-4 rounded-lg bg-blue-600 text-xl font-bold text-white reansition hover:bg-blue-700"
         >
           SignUp
         </button>
         {/*Login*/}
-        <p className="mt-8 text-center text-lg text-slate-400">
+        <p className="mt-4 text-center text-lg text-slate-400">
           Already have an Account ?
           <button
             type="button"

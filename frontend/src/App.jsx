@@ -4,7 +4,8 @@ import RegisterR from "./components/RegisterR";
 import LoginR from "./components/LoginR";
 import Home from "./components/Home";
 import RecruiterDashboard from "./components/RecruiterDashboard";
+import PostJob from "./components/PostJob";
 function App() {
-  return <RecruiterDashboard />;
+  return <PostJob />;
 }
 export default App;

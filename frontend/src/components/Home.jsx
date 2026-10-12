@@ -118,6 +118,11 @@ function Home() {
             {jobs.map((job) => (
               <div
                 key={job._id}
+                onClick={() =>
+                  navigate(`/jobs/${job._id}`, {
+                    state: { from: "/home" },
+                  })
+                }
                 className="rounded-3xl bg-white p-4 sm:p-5 shadow-sm transition-all duration-300
 hover:opacity-70 hover:shadow-md
 cursor-pointer"

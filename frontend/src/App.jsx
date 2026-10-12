@@ -7,6 +7,7 @@ import RecruiterDashboard from "./components/RecruiterDashboard";
 import PostJob from "./components/PostJob";
 import LandingPage from "./components/LandingPage";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import JobDetails from "./components/JobDetails";
 function App() {
   return (
     <BrowserRouter>
@@ -19,6 +20,7 @@ function App() {
         <Route path="/login-recruiter" element={<LoginR />} />
         <Route path="/recruiter-dashboard" element={<RecruiterDashboard />} />
         <Route path="/post-job" element={<PostJob />} />
+        <Route path="/jobs/:id" element={<JobDetails />} />
       </Routes>
     </BrowserRouter>
   );

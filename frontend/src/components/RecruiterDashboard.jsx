@@ -9,8 +9,10 @@ import {
   UserCheck,
   MapPin,
 } from "lucide-react";
-
+import { useNavigate } from "react-router-dom";
+import { apiFetch } from "./api";
 function RecruiterDashboard() {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -18,9 +20,7 @@ function RecruiterDashboard() {
   useEffect(() => {
     const getJobs = async () => {
       try {
-        const response = await fetch("http://localhost:8080/jobs/myjobs", {
-          credentials: "include",
-        });
+        const response = await apiFetch("/jobs/myjobs");
 
         const data = await response.json();
 
@@ -114,7 +114,11 @@ function RecruiterDashboard() {
             </div>
 
             <button
-              onClick={() => navigate("/my-jobs")}
+              onClick={() =>
+                navigate(`/jobs/${job._id}`, {
+                  state: { from: "/recruiter/dashboard" },
+                })
+              }
               className="text-sm font-semibold cursor-pointer text-blue-600 hover:text-blue-800"
             >
               View all
@@ -131,7 +135,8 @@ function RecruiterDashboard() {
               {jobs.slice(0, 5).map((job) => (
                 <div
                   key={job._id}
-                  className="grid grid-cols-1 cursor-pointer items-center gap-4 rounded-xl border border-slate-100 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/50 hover:shadow-md md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_auto]"
+                  onClick={() => navigate(`/jobs/${job._id}`)}
+                  className="grid grid-cols-1 cursor-pointer items-center gap-4 rounded-xl border border-slate-100 bg-white p-4 bg-blue-50/50 hover:shadow-md md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_auto]"
                 >
                   {/* Job title and company */}
                   <div className="flex min-w-0 items-center gap-3">

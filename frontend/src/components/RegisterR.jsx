@@ -1,6 +1,44 @@
 import { User, Mail, Lock, Eye } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function RegisterR() {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    password: "",
+    avatar: null,
+  });
+  {
+    /*handle sumbit*/
+  }
+  const handleSumbit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await fetch("http://localhost:8080/registerRecruiter", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        navigate("/login-recruiter", {
+          state: {
+            successMessage: "SignUp Successfully",
+          },
+        });
+      } else {
+        alert(data.message);
+      }
+    } catch (error) {
+      console.log("Signup error:", error);
+    }
+  };
   return (
     <div className=" bg-[#f7fbff] px-3 py-3 ">
       <div className="mt-8 sm:mt-4 text-center">
@@ -12,8 +50,8 @@ function RegisterR() {
         </p>
       </div>
       {/*form*/}
-      <form className="mx-auto mt-4 sm:max-w-xl">
-        {/*username*/}
+      <form onSubmit={handleSumbit} className="mx-auto mt-4 sm:max-w-xl">
+        {/*company Name*/}
         <div>
           <label className="text-lg font-bold text-blue-950">
             Company Name<span className="text-blue-600"></span>*
@@ -22,6 +60,13 @@ function RegisterR() {
             <User className="h-5 w-6  text-slate-400" />
             <input
               type="text"
+              value={formData.username}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  username: e.target.value,
+                })
+              }
               placeholder="Company Name"
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
             />
@@ -36,6 +81,13 @@ function RegisterR() {
             <Mail className="h-5 w-6  text-slate-400" />
             <input
               type="email"
+              value={formData.email}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  email: e.target.value,
+                })
+              }
               placeholder="email address"
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
             />
@@ -69,6 +121,12 @@ function RegisterR() {
             <Lock className="h-5 w-6  text-slate-400" />
             <input
               type="password"
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  password: e.target.value,
+                })
+              }
               placeholder="password"
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
             />
@@ -77,20 +135,21 @@ function RegisterR() {
         </div>
         {/*SignUp*/}
         <button
-          type="sumbit"
-          className="mt-8 flesx h-10 w-full items-center justify-center gap-4 rounded-lg bg-blue-600 text-xl font-bold text-white reansition hover:bg-blue-700"
+          type="submit"
+          className="mt-8 flesx h-10 w-full cursor-pointer items-center justify-center gap-4 rounded-lg bg-blue-600 text-xl font-bold text-white reansition hover:bg-blue-700"
         >
           SignUp
         </button>
         {/*Login*/}
         <p className="mt-4 text-center text-lg text-slate-400">
           Already have an Account ?
-          <button
+          <Link
+            to="/login-recruiter"
             type="button"
             className="ml-2 font-bold text-blue-600 hover:underline"
           >
             Login
-          </button>
+          </Link>
         </p>
       </form>
     </div>

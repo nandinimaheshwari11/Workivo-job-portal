@@ -1,6 +1,42 @@
 import { User, Mail, Lock, Eye } from "lucide-react";
-
+import { Link } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 function RegisterC() {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    password: "",
+    avatar: null,
+  });
+  const handleSumbit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:8080/registerUser", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        navigate("/login-candidate", {
+          state: {
+            successMessage: "SignUp Successfully",
+          },
+        });
+      } else {
+        alert(data.message);
+      }
+    } catch (error) {
+      console.log("Signup error:", error);
+    }
+  };
   return (
     <div className="bg-[#f7fbff] px-3 py-3">
       <div className="mt-8 text-center">
@@ -12,7 +48,7 @@ function RegisterC() {
         </p>
       </div>
       {/*form*/}
-      <form className="mt-2 ">
+      <form onSubmit={handleSumbit} className="mx-auto mt-4 sm:max-w-xl ">
         {/*username*/}
         <div>
           <label className="text-lg font-bold text-blue-950">
@@ -22,6 +58,14 @@ function RegisterC() {
             <User className="h-5 w-6  text-slate-400" />
             <input
               type="text"
+              name="username"
+              value={formData.username}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  username: e.target.value,
+                })
+              }
               placeholder="username"
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
             />
@@ -36,8 +80,15 @@ function RegisterC() {
             <Mail className="h-5 w-6  text-slate-400" />
             <input
               type="email"
+              value={formData.email}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  email: e.target.value,
+                })
+              }
               placeholder="Email Id"
-              className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
+              className="ml-5 w-full bg-transparent text-lg text-slate-700 outline-none"
             />
           </div>
         </div>
@@ -69,28 +120,36 @@ function RegisterC() {
             <Lock className="h-5 w-6  text-slate-400" />
             <input
               type="password"
+              value={formData.password}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  password: e.target.value,
+                })
+              }
               placeholder="password"
-              className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
+              className="ml-5 w-full bg-transparent text-lg text-slate-700 outline-none"
             />
             <Eye className="h-7 w-7 cursor-pointer text-slate-400" />
           </div>
         </div>
         {/*SignUp*/}
         <button
-          type="sumbit"
-          className="mt-8 flesx h-10 w-full items-center justify-center gap-4 rounded-lg bg-blue-600 text-xl font-bold text-white reansition hover:bg-blue-700"
+          type="submit"
+          className="mt-8 flesx h-10 w-full cursor-pointer items-center justify-center gap-4 rounded-lg bg-blue-600 text-xl font-bold text-white reansition hover:bg-blue-700"
         >
           SignUp
         </button>
         {/*Login*/}
         <p className="mt-4 text-center text-lg text-slate-400">
           Already have an Account ?
-          <button
+          <Link
+            to="/login-candidate"
             type="button"
             className="ml-2 font-bold text-blue-600 hover:underline"
           >
             Login
-          </button>
+          </Link>
         </p>
       </form>
     </div>

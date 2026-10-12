@@ -1,15 +1,63 @@
 import { Briefcase, MapPin, Search } from "lucide-react";
-
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 function Home() {
+  //store jobs from backend
+  const [jobs, setJobs] = useState([]);
+  //check is job fetch or not
+  const [loading, setLoading] = useState(true);
+
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+  const role = localStorage.getItem("role");
+  useEffect(() => {
+    const getJobs = async () => {
+      try {
+        const response = await fetch("http://localhost:8080/jobs");
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          setJobs(data.jobs);
+        } else {
+          setError(data.message || "Unable to fetch jobs");
+        }
+      } catch (error) {
+        setError("Unable to connect server");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getJobs();
+  }, []);
+
   return (
     <div className="min-h-screen bg-blue-100">
       {/*Logo*/}
-      <div className="px-6 py-6 flex items-center">
-        <div className="w-15 h-15 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8]!text-[#ffffff] text-2xl font-bold flex items-center justify-center">
-          W
+
+      {/* Logo and Recruiter Button */}
+      <div className="px-4 py-4 sm:px-6 sm:py-6 flex items-center justify-between gap-3">
+        {/* Logo */}
+        <div className="flex items-center shrink-0">
+          <div className="w-12 h-12 sm:w-15 sm:h-15 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8] text-white text-2xl font-bold flex items-center justify-center">
+            W
+          </div>
+          <span className="text-xl sm:text-2xl font-bold text-[#1554c7] ml-0.5">
+            orkivo
+          </span>
         </div>
-        <span className="text-2xl font-bold text-[#1554c7] ml-0.5">orkivo</span>
+
+        {/* Recruiter Dashboard Button */}
+        {role === "recruiter" && (
+          <button
+            onClick={() => navigate("/recruiter-dashboard")}
+            className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700"
+          >
+            Recruiter Dashboard
+          </button>
+        )}
       </div>
+
       {/*Hero*/}
       <section className="px-10 pt-0.5">
         {/*small badge*/}
@@ -57,10 +105,74 @@ function Home() {
         {/*Explore Jobs*/}
         <section className="mx-auto max-w-6xl px-6 py-12">
           <h2 className="text-4xl font-bold text-slate-900">Explore Jobs</h2>
-          <p className="mt-1 text-1xl text-slate-600">
-            Get your desired job from top companies
-          </p>
+          <p className="mt-1 text-1xl text-slate-600">Get your desired job</p>
         </section>
+        {loading ? (
+          <p className="mt-6 text-slate-500">Loading jobs...</p>
+        ) : error ? (
+          <p className="mt-6 text-red-600">{error}</p>
+        ) : jobs.length === 0 ? (
+          <p className="mt-6 text-center text-slate-700">No jobs posted yet.</p>
+        ) : (
+          <div className="mt-6 cursor-pointer  grid grid-cols-1 gap-3 md:grid-cols-3">
+            {jobs.map((job) => (
+              <div
+                key={job._id}
+                className="rounded-3xl bg-white p-4 sm:p-5 shadow-sm transition-all duration-300
+hover:opacity-70 hover:shadow-md
+cursor-pointer"
+              >
+                {/* Job Title and Company */}
+                <div className="flex items-start gap-4">
+                  {/* Company Logo */}
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-blue-50">
+                    <Briefcase size={32} className="text-blue-600" />
+                  </div>
+
+                  {/* Job Details */}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-lg font-bold leading-snug text-slate-900 sm:text-xl">
+                      {job.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm text-slate-500 sm:text-base">
+                      {job.company}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Location */}
+                <div className="mt-5 flex items-center gap-2 text-slate-600">
+                  <MapPin size={20} className="shrink-0" />
+                  <span>{job.location}</span>
+                </div>
+
+                {/* Salary */}
+                <div className="mt-3 flex items-center gap-2 text-slate-600">
+                  <span className="text-xl font-medium">₹</span>
+                  <span>
+                    {job.salary ? `${job.salary} monthly` : "Not disclosed"}
+                  </span>
+                </div>
+
+                {/* Job Type */}
+                <div className="mt-3">
+                  <span className="inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-medium text-green-700">
+                    {job.jobType}
+                  </span>
+                </div>
+
+                {/* Apply Button */}
+                <button
+                  onClick={() => console.log("Selected job:", job._id)}
+                  className="mt-5 w-full rounded-full bg-blue-50 py-4 text-base font-semibold text-blue-600 transition hover:bg-blue-100"
+                >
+                  Apply
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

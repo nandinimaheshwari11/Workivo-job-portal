@@ -8,6 +8,7 @@ import {
   LogOut,
   X,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function RecruiterSidebar({ menuOpen, setMenuOpen }) {
   return (
@@ -52,20 +53,29 @@ function RecruiterSidebar({ menuOpen, setMenuOpen }) {
 
         {/* Menu */}
         <nav className="flex-1 p-4 space-y-2">
-          <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
+          <Link
+            to="/recruiter-dashboard"
+            className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
+          >
             <LayoutDashboard size={19} className="text-blue-600" />
             <span>Dashboard</span>
-          </a>
+          </Link>
 
-          <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
+          <Link
+            to="/home"
+            className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
+          >
             <Home size={19} className="text-blue-600" />
             <span>Home</span>
-          </a>
+          </Link>
 
-          <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
+          <Link
+            to="/post-job"
+            className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
+          >
             <Plus size={19} className="text-blue-600" />
             <span>Post a Job</span>
-          </a>
+          </Link>
 
           <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
             <Briefcase size={19} className="text-blue-600" />

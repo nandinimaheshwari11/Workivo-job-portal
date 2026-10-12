@@ -1,10 +1,16 @@
 import RecruiterHeader from "./RecruiterHeader";
 import RecruiterSidebar from "./RecruiterSidebar";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 function PostJob() {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [jobType, setJobType] = useState("");
   const [jobTypeOpen, setJobTypeOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [formData, setFormData] = useState({
     jobTitle: "",
     companyName: "",
@@ -16,9 +22,52 @@ function PostJob() {
     description: "",
     requirement: "",
   });
-  const handleSumbit = (e) => {
+
+  const handleSumbit = async (e) => {
     e.preventDefault();
-    console.log("job sumbitted");
+    setLoading(true);
+    setError("");
+    setSuccess("");
+    try {
+      const response = await fetch("http://localhost:8080/jobs", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+      if (response.ok && data.success) {
+        setSuccess("job posted succesfully");
+        setFormData({
+          jobTitle: "",
+          companyName: "",
+          location: "",
+          jobType: "",
+          salary: "",
+          experience: "",
+          skills: "",
+          description: "",
+          requirement: "",
+        });
+        setJobType("");
+        navigate("/recruiter-dashboard", {
+          state: {
+            successMessage: "Post Job Successfully",
+          },
+        });
+      } else {
+        setError(data.message || "Job post failed");
+      }
+    } catch (error) {
+      console.error("Job post error:", error);
+      console.log(error.message);
+      setError("unable to connect server");
+    } finally {
+      //manage post job
+      setLoading(false);
+    }
   };
   return (
     <div className="min-h-screen ">
@@ -115,7 +164,7 @@ function PostJob() {
                       type="button"
                       onClick={() => {
                         setJobType("Full Time");
-                        setFormData({ ...formData, jobType: "Full Time " });
+                        setFormData({ ...formData, jobType: "Full-time" });
                         setJobTypeOpen(false);
                       }}
                       className="w-full text-left px-4 py-3 hover:bg-blue-50"
@@ -127,7 +176,7 @@ function PostJob() {
                       type="button"
                       onClick={() => {
                         setJobType("Part Time");
-                        setFormData({ ...formData, jobType: "Part Time " });
+                        setFormData({ ...formData, jobType: "Part-time" });
                         setJobTypeOpen(false);
                       }}
                       className="w-full text-left px-4 py-3 hover:bg-blue-50"
@@ -139,7 +188,7 @@ function PostJob() {
                       type="button"
                       onClick={() => {
                         setJobType("Internship");
-                        setFormData({ ...formData, jobType: "Intership " });
+                        setFormData({ ...formData, jobType: "Internship" });
                         setJobTypeOpen(false);
                       }}
                       className="w-full text-left px-4 py-3 hover:bg-blue-50"
@@ -250,10 +299,10 @@ function PostJob() {
             </div>
             <div className="mt-6 flex justify-center">
               <button
-                type="sumbit"
+                type="submit"
                 className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg"
               >
-                Post Job
+                {loading ? "Posting..." : "Post Job"}
               </button>
             </div>
           </form>

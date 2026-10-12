@@ -1,6 +1,39 @@
 import { Mail, Lock, Eye } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 function LoginR() {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const handleSumbit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await fetch("http://localhost:8080/loginRecruiter", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+      if (data.success) {
+        localStorage.setItem("role", "recruiter");
+        navigate("/recruiter-dashboard", {
+          state: {
+            successMessage: "Login Successfully",
+          },
+        });
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#f7fbff] px-4 py-4">
       <div className="mt-12 text-center">
@@ -12,8 +45,8 @@ function LoginR() {
         </h3>
       </div>
       {/*form*/}
-      <form className="mx-auto mt-6 sm:max-w-xl">
-        {/*username*/}
+      <form onSubmit={handleSumbit} className="mx-auto mt-6 sm:max-w-xl">
+        {/*email*/}
         <div>
           <label className="text-lg font-bold text-blue-950">
             email<span className="text-blue-600"></span>*
@@ -22,6 +55,13 @@ function LoginR() {
             <Mail className="h-5 w-6  text-slate-400" />
             <input
               type="email"
+              value={formData.email}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  email: e.target.value,
+                })
+              }
               placeholder="Email Id"
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
             />
@@ -36,6 +76,13 @@ function LoginR() {
             <Lock className="h-5 w-6  text-slate-400" />
             <input
               type="password"
+              value={formData.password}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  password: e.target.value,
+                })
+              }
               placeholder="password"
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
             />
@@ -52,20 +99,21 @@ function LoginR() {
         </div>
         {/*Login*/}
         <button
-          type="sumbit"
-          className="mt-10 flesx h-10 w-full items-center justify-center gap-4 rounded-lg bg-blue-600 text-xl font-bold text-white reansition hover:bg-blue-700"
+          type="submit"
+          className="mt-10 flesx h-10 w-full cursor-pointer items-center justify-center gap-4 rounded-lg bg-blue-600 text-xl font-bold text-white reansition hover:bg-blue-700"
         >
           Login
         </button>
         {/*Login*/}
         <p className="mt-8 text-center text-lg text-slate-400">
           Don't have an Account ?
-          <button
+          <Link
+            to="/register-recruiter"
             type="button"
             className="ml-2 font-bold text-blue-600 hover:underline"
           >
             Register
-          </button>
+          </Link>
         </p>
       </form>
     </div>

@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
+
 function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col items-center pt-14 pb-6 sm:pt-15">
+    <div className="min-h-screen flex flex-col items-center pt-12 pb-6 sm:pt-15">
       {/*logo*/}
       <div className="flex items-center justify-center">
         <div className="w-26 h-26 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8]!text-[#ffffff] text-6xl font-bold flex items-center justify-center">
@@ -26,15 +28,21 @@ function LandingPage() {
       </p>
 
       <div className="mt-4 w-half max-w-md rounded-full bg-blue-700 px-8 py-4 sm:px-6 sm:py-3 text base font-semibold text-white  sm:text-lg">
-        <p>Get Started → </p>
+        <p>Get Started </p>
       </div>
-      <div className="mt-10 px-6 sm:px-0 flex w-full max-w-md flex-col gap-6 sm:flex-row">
-        <button className="w-full rounded-full  bg-blue-500 px-8 py-3 font-semibold text-white transition hover:bg-blue-700 ">
+      <div className="mt-10 px-4  text-center sm:px-0 flex w-full max-w-md flex-col gap-6 sm:flex-row">
+        <Link
+          to="/login-recruiter"
+          className="w-full rounded-full  bg-blue-500 px-6 py-4 font-semibold text-white transition hover:bg-blue-700 "
+        >
           Login Recruiter
-        </button>
-        <button className="w-full rounded-full  bg-blue-500 px-8 py-3 font-semibold text-white transition hover:bg-blue-700">
+        </Link>
+        <Link
+          to="/login-candidate"
+          className="w-full rounded-full  bg-blue-500 px-6 py-4 font-semibold text-white transition hover:bg-blue-700"
+        >
           Login candidate
-        </button>
+        </Link>
       </div>
       {/*trusted by section*/}
       <div className="mt-16">

@@ -2,7 +2,7 @@ import RecruiterHeader from "./RecruiterHeader";
 import RecruiterSidebar from "./RecruiterSidebar";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
+
 function PostJob() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,6 +38,8 @@ function PostJob() {
         body: JSON.stringify(formData),
       });
       const data = await response.json();
+      console.log("Status:", response.status);
+
       if (response.ok && data.success) {
         setSuccess("job posted succesfully");
         setFormData({
@@ -163,8 +165,8 @@ function PostJob() {
                     <button
                       type="button"
                       onClick={() => {
-                        setJobType("Full Time");
-                        setFormData({ ...formData, jobType: "Full-time" });
+                        setJobType("Full-Time");
+                        setFormData({ ...formData, jobType: "Full-Time" });
                         setJobTypeOpen(false);
                       }}
                       className="w-full text-left px-4 py-3 hover:bg-blue-50"
@@ -175,8 +177,8 @@ function PostJob() {
                     <button
                       type="button"
                       onClick={() => {
-                        setJobType("Part Time");
-                        setFormData({ ...formData, jobType: "Part-time" });
+                        setJobType("Part-Time");
+                        setFormData({ ...formData, jobType: "Part-Time" });
                         setJobTypeOpen(false);
                       }}
                       className="w-full text-left px-4 py-3 hover:bg-blue-50"
@@ -287,6 +289,7 @@ function PostJob() {
                 </label>
 
                 <textarea
+                  name="requirement"
                   rows="5"
                   placeholder="Enter required skills, qualifications..."
                   value={formData.requirement}

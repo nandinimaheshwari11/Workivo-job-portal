@@ -38,11 +38,11 @@ function Home() {
       {/* Logo and Recruiter Button */}
       <div className="px-4 py-4 sm:px-6 sm:py-6 flex items-center justify-between gap-3">
         {/* Logo */}
-        <div className="flex items-center shrink-0">
-          <div className="w-12 h-12 sm:w-15 sm:h-15 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8] text-white text-2xl font-bold flex items-center justify-center">
+        <div className="px-4 py-4 flex items-center">
+          <div className="w-15 h-15 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8]!text-[#ffffff] text-2xl font-bold flex items-center justify-center">
             W
           </div>
-          <span className="text-xl sm:text-2xl font-bold text-[#1554c7] ml-0.5">
+          <span className="text-2xl font-bold text-[#1554c7] ml-0.5">
             orkivo
           </span>
         </div>

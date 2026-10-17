@@ -10,7 +10,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { apiFetch } from "./api";
+import { apiFetch } from "../api";
 function RecruiterDashboard() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -114,11 +114,7 @@ function RecruiterDashboard() {
             </div>
 
             <button
-              onClick={() =>
-                navigate(`/jobs/${job._id}`, {
-                  state: { from: "/recruiter/dashboard" },
-                })
-              }
+              onClick={() => navigate("/my-jobs")}
               className="text-sm font-semibold cursor-pointer text-blue-600 hover:text-blue-800"
             >
               View all

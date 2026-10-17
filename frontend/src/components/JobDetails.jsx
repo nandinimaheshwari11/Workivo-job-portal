@@ -56,18 +56,31 @@ function JobDetails() {
     :px-8"
     >
       <div className="mx-auto max-w-6xl">
-        <button
-          onClick={() => navigate(-1)}
-          className="mb-1 shrink-0 rounded-lg bg-blue-600 px-2 py-2 text-xs font-semibold text-white hover:bg-blue-700 sm:px-4 sm:text-sm"
-        >
-          Back
-        </button>
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+          {/* Workivo Logo */}
+          <div className="px-4 py-4 flex items-center">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8]!text-[#ffffff] text-2xl font-bold flex items-center justify-center">
+              W
+            </div>
+            <span className="text-2xl font-bold text-[#1554c7] ml-0.5">
+              orkivo
+            </span>
+          </div>
+
+          {/* Back Button - Right Side */}
+          <button
+            onClick={() => navigate(-1)}
+            className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700 sm:px-4 sm:text-sm"
+          >
+            Back
+          </button>
+        </div>
 
         {/*Main job card*/}
         <div className="rounded-2xl border-t-4 border-blue-600 bg-white p-5 shadow-sm sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-cenetr">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-blue-50">
-              <Briefcase size={38} className="text-blue-600" />
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-blue-200">
+              <Briefcase size={35} className="text-blue-600" />
             </div>
             <div className="min-w-0 flex-1 ">
               <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
@@ -81,12 +94,14 @@ function JobDetails() {
                 {job.location}
               </p>
             </div>
-            <div className="rounded-2xl bg-blue-50 px-4 py-4">
-              <p className="flex items-center gap-1 text-xl font-bold text-blue-700">
-                <IndianRupee size={20} />
-                {job.salary || "Not disclosed"}
-              </p>
-              <p className="mt-1 text-sm text-slate-500">Salary</p>
+
+            <div className="inline-flex items-center gap-2 rounded-lg bg-blue-100 px-2 py-1">
+              <span className="text-sm text-slate-600">Salary</span>
+
+              <div className="flex items-center gap-1 text-sm font-bold text-blue-700">
+                <IndianRupee size={14} />
+                <span>{job.salary || "Not disclosed"}</span>
+              </div>
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -140,6 +155,7 @@ function JobDetails() {
           <p className="whitespace-pre-line leading-7 text-slate-600">
             {job.description || " No description provided"}
           </p>
+          {/*skills*/}
           <div className="mt-6 riunded-xl bg-blue-50 px-4 py-3 font-semibold text-blue-700">
             <Target size={19} className="mr-2 inline" />
             Required Skills
@@ -151,7 +167,7 @@ function JobDetails() {
               <li>No skills specified</li>
             )}
           </ul>
-          <div className="mt-6 rounded-xl bg-blue-50 px-4 py-3 font-semibold text-blue-700">
+          <div className="mt-6  rounded-xl bg-blue-50 px-4 py-3 font-semibold text-blue-700">
             <ClipboardCheck size={19} className="mr-2 inline" />
             Requirements
           </div>

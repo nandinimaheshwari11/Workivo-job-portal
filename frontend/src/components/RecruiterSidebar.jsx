@@ -77,10 +77,13 @@ function RecruiterSidebar({ menuOpen, setMenuOpen }) {
             <span>Post a Job</span>
           </Link>
 
-          <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
+          <Link
+            to="/my-jobs"
+            className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
+          >
             <Briefcase size={19} className="text-blue-600" />
             <span>My Jobs</span>
-          </a>
+          </Link>
 
           <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
             <Users size={19} className="text-blue-600" />

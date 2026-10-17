@@ -1,13 +1,15 @@
 import { Briefcase, MapPin, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { apiFetch } from "../api";
 function Home() {
   //store jobs from backend
   const [jobs, setJobs] = useState([]);
   //check is job fetch or not
   const [loading, setLoading] = useState(true);
-
+  const [searchTitle, setSearchTitle] = useState("");
   const [error, setError] = useState("");
+  const [searchLocation, setSearchLocation] = useState("");
   const navigate = useNavigate();
   const role = localStorage.getItem("role");
   useEffect(() => {
@@ -30,6 +32,50 @@ function Home() {
 
     getJobs();
   }, []);
+  const handleSearch = async () => {
+    if (!searchTitle.trim() && !searchLocation.trim()) {
+      setError("Please enter a job title or location");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError("");
+
+      const params = new URLSearchParams();
+
+      if (searchTitle.trim()) {
+        params.append("title", searchTitle.trim());
+      }
+
+      if (searchLocation.trim()) {
+        params.append("location", searchLocation.trim());
+      }
+
+      const response = await apiFetch(`/jobs/search?${params.toString()}`, {
+        method: "GET",
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setJobs(data.jobs || []);
+
+        if (!data.jobs || data.jobs.length === 0) {
+          setError("No jobs found");
+        }
+      } else {
+        setJobs([]);
+        setError(data.message || "Job search failed");
+      }
+    } catch (error) {
+      console.error("Job Search error:", error);
+      setJobs([]);
+      setError("Unable to connect server");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-blue-100">
@@ -83,6 +129,8 @@ function Home() {
               <input
                 type="text"
                 placeholder="Job title"
+                value={searchTitle}
+                onChange={(e) => setSearchTitle(e.target.value)}
                 className="w-full bg-transparent text-sm outline-none"
               />
             </div>
@@ -92,11 +140,18 @@ function Home() {
               <input
                 type="text"
                 placeholder="Loction"
+                value={searchLocation}
+                onChange={(e) => setSearchLocation(e.target.value)}
                 className="w-full bg-transparent text-sm outline-none"
               />
             </div>
             {/*Search Button */}
-            <button className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3 font-semibold text-white hover:bg-blue-700">
+            <button
+              onClick={(e) => {
+                handleSearch();
+              }}
+              className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3 font-semibold text-white hover:bg-blue-700"
+            >
               <Search className="h-5 w-5" />
               Search
             </button>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BriefcaseBusiness, MapPin, ArrowLeft, Plus } from "lucide-react";
+import { BriefcaseBusiness, MapPin, ArrowLeft, Search } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 import RecruiterSidebar from "./RecruiterSidebar";
 import { apiFetch } from "../api";
@@ -11,6 +11,7 @@ function MyJobs() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchTitle, setSearchTitle] = useState("");
 
   useEffect(() => {
     const getJobs = async () => {
@@ -45,13 +46,42 @@ function MyJobs() {
         setError("");
       } else {
         setError(data.message || "Job delete failed");
-        console.log("Delete failed:", data);
       }
     } catch (error) {
       console.error("Job delete error:", error);
       setError("Unable to connect server");
     }
   };
+
+  const handleSearch = async () => {
+    if (!searchTitle.trim()) {
+      setError("Please enter a job title");
+      return;
+    }
+
+    try {
+      const response = await apiFetch(
+        `/jobs/search?title=${encodeURIComponent(searchTitle.trim())}`,
+        {
+          method: "GET",
+        },
+      );
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setJobs(data.jobs || []);
+        setError("");
+      } else {
+        setJobs([]);
+        setError(data.message || "Job Not Found");
+      }
+    } catch (error) {
+      console.error("Job Search error:", error);
+      setError("Unable to connect server");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50">
       <RecruiterHeader setMenuOpen={setMenuOpen} />
@@ -77,6 +107,27 @@ function MyJobs() {
           </div>
         </div>
 
+        <div className="flex flex-col gap-2 lg:flex-row">
+          <div className="flex flex-1 items-center gap-3 rounded-xl border border-blue-400 px-4 py-3">
+            <input
+              type="text"
+              placeholder="Search Job by Title..."
+              value={searchTitle}
+              onChange={(e) => setSearchTitle(e.target.value)}
+              className="w-full bg-transparent text-sm outline-none"
+            />
+          </div>
+          <button
+            onClick={(e) => {
+              handleSearch();
+            }}
+            className="flex items-center cursor-pointer justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3 font-semibold text-white hover:bg-blue-700"
+          >
+            <Search className="h-5 w-5" />
+            Search
+          </button>
+        </div>
+        <br />
         {/* Job count */}
         {!loading && (
           <p className="mb-4 text-sm text-slate-600">

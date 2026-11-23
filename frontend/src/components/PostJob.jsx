@@ -38,7 +38,6 @@ function PostJob() {
         body: JSON.stringify(formData),
       });
       const data = await response.json();
-      console.log("Status:", response.status);
 
       if (response.ok && data.success) {
         setSuccess("job posted succesfully");

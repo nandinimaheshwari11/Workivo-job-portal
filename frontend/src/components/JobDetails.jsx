@@ -14,6 +14,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 function JobDetails() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [resume, setResume] = useState(null);
+  const [message, setMessage] = useState("");
   //get id from URL
   const { id } = useParams();
   //store job data
@@ -40,6 +42,31 @@ function JobDetails() {
     };
     fetchJob();
   }, [id]);
+  const handleApply = async () => {
+    if (!resume) {
+      setMessage("Firstly upload your resume.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("resume", resume);
+
+    try {
+      const response = await fetch(
+        `http://localhost:8080/applications/${id}/apply`,
+        {
+          method: "POST",
+          credentials: "include",
+          body: formData,
+        },
+      );
+
+      const data = await response.json();
+      setMessage(data.message || "Application is not submitting.");
+    } catch (error) {
+      setMessage("Application submit gives error.");
+    }
+  };
   if (loading) {
     return (
       <p className="p-8 text-center text-slate-600">Loading job details</p>
@@ -174,6 +201,37 @@ function JobDetails() {
           <p className="mt-3 whitespace-pre-line leading-7 text-slate-600">
             {job.requirement || "No addition requirements provided"}
           </p>
+        </div>
+        <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+          <h2 className="mb-4 text-xl font-bold text-slate-900">
+            Apply for this job
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="cursor-pointer rounded-lg border border-blue-600 px-5 py-2 font-semibold text-blue-700 hover:bg-blue-50">
+              Upload Resume
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx"
+                className="hidden"
+                onChange={(e) => setResume(e.target.files[0] || null)}
+              />
+            </label>
+
+            <span className="text-sm text-slate-600">
+              {resume ? resume.name : "No resume selected"}
+            </span>
+
+            <button
+              type="button"
+              onClick={handleApply}
+              className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700"
+            >
+              Apply Now
+            </button>
+          </div>
+
+          {message && <p className="mt-3 text-sm text-slate-600">{message}</p>}
         </div>
       </div>
     </div>

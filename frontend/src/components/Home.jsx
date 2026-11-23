@@ -97,9 +97,18 @@ function Home() {
         {role === "recruiter" && (
           <button
             onClick={() => navigate("/recruiter-dashboard")}
-            className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700"
+            className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer"
           >
             Recruiter Dashboard
+          </button>
+        )}
+        {/* Recruiter Dashboard Button */}
+        {role === "candidate" && (
+          <button
+            onClick={() => navigate("/candidate-dashboard")}
+            className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer"
+          >
+            Candidate Dashboard
           </button>
         )}
       </div>
@@ -224,8 +233,11 @@ cursor-pointer"
 
                 {/* Apply Button */}
                 <button
-                  onClick={() => console.log("Selected job:", job._id)}
-                  className="mt-5 w-full rounded-full bg-blue-50 py-4 text-base font-semibold text-blue-600 transition hover:bg-blue-100"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate(`/jobs/${job._id}`);
+                  }}
+                  className="mt-5 w-full rounded-full bg-blue-50 py-4 text-base font-semibold text-blue-600 transition hover:bg-blue-100 "
                 >
                   Apply
                 </button>

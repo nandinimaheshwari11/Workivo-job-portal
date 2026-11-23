@@ -10,6 +10,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import JobDetails from "./components/JobDetails";
 import MyJobs from "./components/MyJobs";
 import EditJob from "./components/EditJob";
+import RecruiterApplications from "./components/RecruiterApplications";
+import CandidateDashboard from "./components/CandidateDashboard";
+import CandidateApplication from "./components/CandidateApplication";
 function App() {
   return (
     <BrowserRouter>
@@ -21,10 +24,16 @@ function App() {
         <Route path="/register-recruiter" element={<RegisterR />} />
         <Route path="/login-recruiter" element={<LoginR />} />
         <Route path="/recruiter-dashboard" element={<RecruiterDashboard />} />
+        <Route
+          path="/recruiter/applications"
+          element={<RecruiterApplications />}
+        />
         <Route path="/post-job" element={<PostJob />} />
         <Route path="/jobs/:id" element={<JobDetails />} />
         <Route path="/my-jobs" element={<MyJobs />} />
         <Route path="/edit-job/:id" element={<EditJob />} />
+        <Route path="/candidate-dashboard" element={<CandidateDashboard />} />
+        <Route path="/myapplications" element={<CandidateApplication />} />
       </Routes>
     </BrowserRouter>
   );

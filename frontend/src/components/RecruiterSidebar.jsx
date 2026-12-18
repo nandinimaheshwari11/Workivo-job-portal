@@ -9,8 +9,22 @@ import {
   X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-
+import { useNavigate } from "react-router-dom";
+import { apiFetch } from "../api";
 function RecruiterSidebar({ menuOpen, setMenuOpen }) {
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await apiFetch("/logout", {
+        method: "POST",
+      });
+
+      navigate("/");
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
   return (
     <>
       {/* Mobile Overlay */}
@@ -85,24 +99,31 @@ function RecruiterSidebar({ menuOpen, setMenuOpen }) {
             <span>My Jobs</span>
           </Link>
 
-          <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
+          <Link
+            to="/recruiter/applications"
+            className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
+          >
             <Users size={19} className="text-blue-600" />
-            <span>Applicants</span>
-          </a>
+            <span>Applications</span>
+          </Link>
 
-          <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
-            <Building2 size={19} className="text-blue-600" />
+          <Link
+            to="/company-profile"
+            className="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+          >
+            <Building2 size={20} className="text-blue-600" />
             <span>Company Profile</span>
-          </a>
+          </Link>
         </nav>
 
         {/* Logout */}
-        <div className="p-4 ">
-          <button className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50">
-            <LogOut size={19} />
-            <span>Logout</span>
-          </button>
-        </div>
+        <button
+          onClick={handleLogout}
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50"
+        >
+          <LogOut size={19} />
+          <span>Logout</span>
+        </button>
       </aside>
     </>
   );

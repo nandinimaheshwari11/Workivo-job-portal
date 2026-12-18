@@ -13,6 +13,9 @@ import EditJob from "./components/EditJob";
 import RecruiterApplications from "./components/RecruiterApplications";
 import CandidateDashboard from "./components/CandidateDashboard";
 import CandidateApplication from "./components/CandidateApplication";
+import CompanyProfile from "./components/CompanyProfile";
+import CandidateProfile from "./components/CandidateProfile";
+
 function App() {
   return (
     <BrowserRouter>
@@ -34,6 +37,8 @@ function App() {
         <Route path="/edit-job/:id" element={<EditJob />} />
         <Route path="/candidate-dashboard" element={<CandidateDashboard />} />
         <Route path="/myapplications" element={<CandidateApplication />} />
+        <Route path="/company-profile" element={<CompanyProfile />} />
+        <Route path="/candidate-profile" element={<CandidateProfile />} />;
       </Routes>
     </BrowserRouter>
   );

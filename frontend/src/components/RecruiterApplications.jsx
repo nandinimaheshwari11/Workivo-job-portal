@@ -150,7 +150,7 @@ function RecruiterApplications() {
                     disabled={application.status === "Shortlisted"}
                     className="flex-1 rounded-lg bg-green-600 px-3 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Accept
+                    Shortlisted
                   </button>
 
                   <button
@@ -162,7 +162,30 @@ function RecruiterApplications() {
                   >
                     Reject
                   </button>
+                  <button
+                    onClick={() =>
+                      handleApplicationStatus(application._id, "Hired")
+                    }
+                    disabled={
+                      application.status === "Hired" ||
+                      application.status === "Rejected"
+                    }
+                    className="flex-1 rounded-lg bg-green-600 px-3 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50"
+                  >
+                    Hired
+                  </button>
                 </div>
+                <button
+                  onClick={() => {
+                    window.open(
+                      `http://localhost:8080/applications/${application._id}/resume`,
+                      "_blank",
+                    );
+                  }}
+                  className="mt-3 w-full rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                >
+                  View Resume
+                </button>
               </div>
             ))}
           </div>

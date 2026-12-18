@@ -16,6 +16,7 @@ function JobDetails() {
   const location = useLocation();
   const [resume, setResume] = useState(null);
   const [message, setMessage] = useState("");
+  const role = localStorage.getItem("role");
   //get id from URL
   const { id } = useParams();
   //store job data
@@ -202,37 +203,41 @@ function JobDetails() {
             {job.requirement || "No addition requirements provided"}
           </p>
         </div>
-        <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
-          <h2 className="mb-4 text-xl font-bold text-slate-900">
-            Apply for this job
-          </h2>
+        {role === "candidate" && (
+          <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">
+              Apply for this job
+            </h2>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="cursor-pointer rounded-lg border border-blue-600 px-5 py-2 font-semibold text-blue-700 hover:bg-blue-50">
-              Upload Resume
-              <input
-                type="file"
-                accept=".pdf,.doc,.docx"
-                className="hidden"
-                onChange={(e) => setResume(e.target.files[0] || null)}
-              />
-            </label>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="cursor-pointer rounded-lg border border-blue-600 px-5 py-2 font-semibold text-blue-700 hover:bg-blue-50">
+                Upload Resume
+                <input
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  className="hidden"
+                  onChange={(e) => setResume(e.target.files[0] || null)}
+                />
+              </label>
 
-            <span className="text-sm text-slate-600">
-              {resume ? resume.name : "No resume selected"}
-            </span>
+              <span className="text-sm text-slate-600">
+                {resume ? resume.name : "No resume selected"}
+              </span>
 
-            <button
-              type="button"
-              onClick={handleApply}
-              className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700"
-            >
-              Apply Now
-            </button>
+              <button
+                type="button"
+                onClick={handleApply}
+                className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700"
+              >
+                Apply Now
+              </button>
+            </div>
+
+            {message && (
+              <p className="mt-3 text-sm text-slate-600">{message}</p>
+            )}
           </div>
-
-          {message && <p className="mt-3 text-sm text-slate-600">{message}</p>}
-        </div>
+        )}
       </div>
     </div>
   );

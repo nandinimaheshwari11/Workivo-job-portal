@@ -106,7 +106,9 @@ function RecruiterDashboard() {
               <p className="text-sm text-slate-500">Total Jobs</p>
             </div>
 
-            <h2 className="text-2xl font-bold text-slate-900 mt-2">12</h2>
+            <h2 className="text-2xl font-bold text-slate-900 mt-2">
+              {jobs.length}
+            </h2>
           </div>
 
           {/* Total Applications */}
@@ -117,7 +119,10 @@ function RecruiterDashboard() {
               <p className="text-sm text-slate-500">Total Applications</p>
             </div>
 
-            <h2 className="text-2xl font-bold text-slate-900 mt-2">48</h2>
+            <h2 className="text-2xl font-bold text-slate-900 mt-2">
+              {" "}
+              {applications.length}
+            </h2>
           </div>
 
           {/* Interviews Scheduled */}
@@ -125,10 +130,15 @@ function RecruiterDashboard() {
             <div className="flex items-center gap-2">
               <CalendarCheck size={21} className="text-blue-600" />
 
-              <p className="text-sm text-slate-500">Interviews Scheduled</p>
+              <p className="text-sm text-slate-500">Shortlisted Candidates</p>
             </div>
 
-            <h2 className="text-2xl font-bold text-slate-900 mt-2">8</h2>
+            <h2 className="text-2xl font-bold text-slate-900 mt-2">
+              {
+                applications.filter((app) => app.status === "Shortlisted")
+                  .length
+              }
+            </h2>
           </div>
 
           {/* Hired Candidates */}
@@ -139,93 +149,12 @@ function RecruiterDashboard() {
               <p className="text-sm text-slate-500">Hired Candidates</p>
             </div>
 
-            <h2 className="text-2xl font-bold text-slate-900 mt-2">5</h2>
+            <h2 className="text-2xl font-bold text-slate-900 mt-2">
+              {applications.filter((app) => app.status === "Hired").length}
+            </h2>
           </div>
         </div>
 
-        {/* Recent Jobs */}
-        <div className="mt-6 rounded-2xl border border-blue-100 bg-white p-3 shadow-sm sm:p-6">
-          <div className="mb-5 flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-bold text-slate-800">Recent Jobs</h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Your latest job postings
-              </p>
-            </div>
-
-            <button
-              onClick={() => navigate("/my-jobs")}
-              className="text-sm font-semibold cursor-pointer text-blue-600 hover:text-blue-800"
-            >
-              View all
-            </button>
-          </div>
-
-          {jobs.length === 0 ? (
-            <p className="rounded-xl bg-slate-50 p-5 text-center text-slate-500">
-              No jobs posted yet.
-            </p>
-          ) : (
-            <div className="space-y-1.5">
-              {/*make card for each job */}
-              {jobs.slice(0, 5).map((job) => (
-                <div
-                  key={job._id}
-                  onClick={() => navigate(`/jobs/${job._id}`)}
-                  className="grid grid-cols-1 cursor-pointer items-center gap-4 rounded-xl border border-slate-100 bg-white p-4 bg-blue-50/50 hover:shadow-md md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_auto]"
-                >
-                  {/* Job title and company */}
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
-                      <BriefcaseBusiness size={23} />
-                    </div>
-
-                    <div className="min-w-0">
-                      <h3 className="break-words font-semibold text-slate-800">
-                        {job.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-slate-500">
-                        {job.company}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Location and job type */}
-                  <div>
-                    <p className="text-sm text-slate-600">
-                      <MapPin size={15} className="mr-1 inline" />
-                      {job.location}
-                    </p>
-
-                    <span className="mt-2 inline-block rounded-full bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-700">
-                      {job.jobType}
-                    </span>
-                  </div>
-
-                  {/* Salary and posting date */}
-                  <div>
-                    <p className="font-semibold text-slate-800">
-                      {job.salary ? `₹${job.salary}` : "Not disclosed"}
-                    </p>
-
-                    <p className="mt-2 text-xs text-slate-500">
-                      {job.createdAt
-                        ? `Posted ${new Date(job.createdAt).toLocaleDateString("en-IN")}`
-                        : "Recently posted"}
-                    </p>
-                  </div>
-
-                  {/* More options */}
-                  <button
-                    onClick={() => navigate(`/my-jobs`)}
-                    className="justify-self-end rounded-lg px-3 py-2 text-xl text-slate-500 hover:bg-blue-100 hover:text-blue-700"
-                    title="View job"
-                  ></button>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
         {/* Recent Applications */}
         <div className="mt-6 rounded-xl border border-blue-100 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between gap-3">
@@ -294,7 +223,7 @@ function RecruiterDashboard() {
                       disabled={application.status === "Shortlisted"}
                       className="flex-1 rounded-lg bg-green-600 px-3 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      Accept
+                      Shortlisted
                     </button>
 
                     <button
@@ -305,6 +234,18 @@ function RecruiterDashboard() {
                       className="flex-1 rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Reject
+                    </button>
+                    <button
+                      onClick={() =>
+                        handleApplicationStatus(application._id, "Hired")
+                      }
+                      disabled={
+                        application.status === "Hired" ||
+                        application.status === "Rejected"
+                      }
+                      className="flex-1 rounded-lg bg-green-600 px-3 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50"
+                    >
+                      Hired
                     </button>
                   </div>
                 </div>

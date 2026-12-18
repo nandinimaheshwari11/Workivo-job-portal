@@ -4,13 +4,28 @@ import {
   Plus,
   Briefcase,
   Users,
+  UserRound,
   Building2,
   LogOut,
   X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-
+import { useNavigate } from "react-router-dom";
+import { apiFetch } from "../api";
 function CandidateSidebar({ menuOpen, setMenuOpen }) {
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await apiFetch("/logout", {
+        method: "POST",
+      });
+
+      navigate("/");
+    } catch (error) {
+      console.log("Logout error:", error);
+    }
+  };
   return (
     <>
       {/* Mobile Overlay */}
@@ -82,15 +97,21 @@ function CandidateSidebar({ menuOpen, setMenuOpen }) {
             <span>Saved Job</span>
           </a>
 
-          <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
-            <Building2 size={19} className="text-blue-600" />
+          <Link
+            to="/candidate-profile"
+            className="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-800 hover:bg-blue-100"
+          >
+            <UserRound size={19} className="text-blue-600" />
             <span>My Profile</span>
-          </a>
+          </Link>
         </nav>
 
         {/* Logout */}
         <div className="p-4 ">
-          <button className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50">
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 rounded-lg px-4 py-3 text-red-600 hover:bg-red-50"
+          >
             <LogOut size={19} />
             <span>Logout</span>
           </button>

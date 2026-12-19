@@ -23,7 +23,6 @@ function RegisterC() {
       });
 
       const data = await response.json();
-
       if (data.success) {
         navigate("/login-candidate", {
           state: {

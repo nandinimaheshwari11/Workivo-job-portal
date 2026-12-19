@@ -15,7 +15,8 @@ import CandidateDashboard from "./components/CandidateDashboard";
 import CandidateApplication from "./components/CandidateApplication";
 import CompanyProfile from "./components/CompanyProfile";
 import CandidateProfile from "./components/CandidateProfile";
-
+import ForgotPassword from "./components/ForgotPassword";
+import ResetPassword from "./components/ResetPassword";
 function App() {
   return (
     <BrowserRouter>
@@ -26,6 +27,8 @@ function App() {
         <Route path="/login-candidate" element={<LoginC />} />
         <Route path="/register-recruiter" element={<RegisterR />} />
         <Route path="/login-recruiter" element={<LoginR />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/recruiter-dashboard" element={<RecruiterDashboard />} />
         <Route
           path="/recruiter/applications"
@@ -38,7 +41,7 @@ function App() {
         <Route path="/candidate-dashboard" element={<CandidateDashboard />} />
         <Route path="/myapplications" element={<CandidateApplication />} />
         <Route path="/company-profile" element={<CompanyProfile />} />
-        <Route path="/candidate-profile" element={<CandidateProfile />} />;
+        <Route path="/candidate-profile" element={<CandidateProfile />} />
       </Routes>
     </BrowserRouter>
   );

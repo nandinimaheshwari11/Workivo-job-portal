@@ -86,15 +86,14 @@ function LoginR() {
               placeholder="password"
               className="ml-5 w-full bg-tranparent text-lg text-slate-700 outline-none placeholder.text-slate-400"
             />
-            <Eye className="h-7 w-7 cursor-pointer text-slate-400" />
           </div>
           <div className="mt-3 flex justify-end">
-            <button
-              type="button"
+            <Link
+              to="/forgot-password"
               className="text-sm font-semibold text-blue-600 hover:underline"
             >
               Forgot Password?
-            </button>
+            </Link>
           </div>
         </div>
         {/*Login*/}

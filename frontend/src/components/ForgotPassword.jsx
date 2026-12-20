@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
+import toast from "react-hot-toast";
 function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -21,9 +21,15 @@ function ForgotPassword() {
       });
 
       const data = await response.json();
-      setMessage(data.message);
+
+      if (response.ok && data.success) {
+        toast.success(data.message || "Password reset link sent successfully!");
+        setMessage("");
+      } else {
+        toast.error(data.message || "Unable to send reset link!");
+      }
     } catch (error) {
-      setMessage("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
       console.log(error);
     } finally {
       setLoading(false);

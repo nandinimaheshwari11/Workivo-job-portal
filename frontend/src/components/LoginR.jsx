@@ -2,7 +2,7 @@ import { Mail, Lock, Eye } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-
+import toast from "react-hot-toast";
 function LoginR() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -23,13 +23,17 @@ function LoginR() {
       const data = await response.json();
       if (data.success) {
         localStorage.setItem("role", "recruiter");
+        toast.success("Login Successfully! Welcome to Workivo.");
         navigate("/recruiter-dashboard", {
           state: {
             successMessage: "Login Successfully",
           },
         });
+      } else {
+        toast.error(data.message || "Invalid email or password");
       }
     } catch (error) {
+      toast.error("Something went wrong. Please try again.");
       console.log(error.message);
     }
   };

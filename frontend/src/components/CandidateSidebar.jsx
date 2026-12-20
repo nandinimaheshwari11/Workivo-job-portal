@@ -12,6 +12,7 @@ import {
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../api";
+import toast from "react-hot-toast";
 function CandidateSidebar({ menuOpen, setMenuOpen }) {
   const navigate = useNavigate();
 
@@ -20,9 +21,10 @@ function CandidateSidebar({ menuOpen, setMenuOpen }) {
       await apiFetch("/logout", {
         method: "POST",
       });
-
+      toast.success("Logged out successfully!");
       navigate("/");
     } catch (error) {
+      toast.error("Logout failed. Please try again.");
       console.log("Logout error:", error);
     }
   };

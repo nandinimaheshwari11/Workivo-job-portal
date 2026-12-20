@@ -2,6 +2,7 @@ import { User, Mail, Lock, Eye } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 function RegisterC() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -24,15 +25,17 @@ function RegisterC() {
 
       const data = await response.json();
       if (data.success) {
+        toast.success("Account created successfully!");
         navigate("/login-candidate", {
           state: {
             successMessage: "SignUp Successfully",
           },
         });
       } else {
-        alert(data.message);
+        toast.error(data.message || "Signup failed!");
       }
     } catch (error) {
+      toast.error("Something went wrong. Please try again.");
       console.log("Signup error:", error);
     }
   };

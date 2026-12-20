@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-
+import toast from "react-hot-toast";
 function ResetPassword() {
   const { token } = useParams();
   const navigate = useNavigate();
 
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
@@ -15,12 +14,12 @@ function ResetPassword() {
     setMessage("");
 
     if (newPassword !== confirmPassword) {
-      setMessage("Passwords do not match");
+      toast.error("Passwords do not match");
       return;
     }
 
     if (newPassword.length < 8) {
-      setMessage("Password must be at least 8 characters");
+      toast.error("Password must be at least 6 characters");
       return;
     }
 
@@ -40,16 +39,18 @@ function ResetPassword() {
 
       const data = await response.json();
 
-      setMessage(data.message);
+      if (response.ok && data.success) {
+        toast.success("Password reset successfully!");
 
-      if (data.success) {
         setTimeout(() => {
           navigate("/");
         }, 2000);
+      } else {
+        toast.error(data.message || "Password reset failed!");
       }
     } catch (error) {
       console.log("Reset Password Error:", error);
-      setMessage("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -99,10 +100,6 @@ function ResetPassword() {
             {loading ? "Updating..." : "Update Password"}
           </button>
         </form>
-
-        {message && (
-          <p className="text-center text-sm text-blue-600 mt-4">{message}</p>
-        )}
 
         <div className="text-center mt-6">
           <Link to="/" className="text-blue-600 hover:underline">

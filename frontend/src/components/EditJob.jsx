@@ -2,7 +2,7 @@ import RecruiterHeader from "./RecruiterHeader";
 import RecruiterSidebar from "./RecruiterSidebar";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-
+import toast from "react-hot-toast";
 function EditJob() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -54,10 +54,10 @@ function EditJob() {
 
           setJobType(job.jobType || "");
         } else {
-          setError(data.message || "Unable to load job");
+          toast.error(data.message || "Unable to load job");
         }
       } catch (error) {
-        setError("Unable to connect server");
+        toast.error("Unable to connect server");
       } finally {
         setLoading(false);
       }
@@ -86,7 +86,7 @@ function EditJob() {
       });
       const data = await response.json();
       if (response.ok && data.success) {
-        setSuccess("job updated succesfully");
+        toast.success("job updated succesfully");
 
         navigate("/my-jobs", {
           state: {
@@ -94,12 +94,11 @@ function EditJob() {
           },
         });
       } else {
-        setError(data.message || "Job Update failed");
+        toast.error(data.message || "Job Update failed");
       }
     } catch (error) {
       console.error("Job update error:", error);
-      console.log(error.message);
-      setError("unable to connect server");
+      toast.error("unable to connect server");
     } finally {
       //manage update job
       setLoading(false);

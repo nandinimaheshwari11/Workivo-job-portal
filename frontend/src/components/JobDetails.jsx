@@ -10,7 +10,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
-
+import toast from "react-hot-toast";
 function JobDetails() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -29,23 +29,29 @@ function JobDetails() {
     const fetchJob = async () => {
       try {
         const response = await fetch(`http://localhost:8080/jobs/${id}`);
+
         const data = await response.json();
+
+        console.log("Job Details:", data);
+
         if (response.ok && data.success) {
           setJob(data.job);
         } else {
-          setError(data.message || "Job not found");
+          toast.error(data.message || "Unable to fetch job");
         }
       } catch (error) {
-        setError("unable to connect server");
+        console.error("Fetch Job Error:", error);
+        toast.error("Unable to connect to server");
       } finally {
         setLoading(false);
       }
     };
+
     fetchJob();
   }, [id]);
   const handleApply = async () => {
     if (!resume) {
-      setMessage("Firstly upload your resume.");
+      toast.error("Please upload your resume first!");
       return;
     }
 
@@ -122,16 +128,8 @@ function JobDetails() {
                 {job.location}
               </p>
             </div>
-
-            <div className="inline-flex items-center gap-2 rounded-lg bg-blue-100 px-2 py-1">
-              <span className="text-sm text-slate-600">Salary</span>
-
-              <div className="flex items-center gap-1 text-sm font-bold text-blue-700">
-                <IndianRupee size={14} />
-                <span>{job.salary || "Not disclosed"}</span>
-              </div>
-            </div>
           </div>
+
           <div className="mt-6 flex flex-wrap gap-3">
             <span className="rounded-full bg-blue-50 px-4 py-2 text-sm text-blue-700">
               <Briefcase size={16} className="me-2 inline" />
@@ -141,6 +139,30 @@ function JobDetails() {
               {job.experience || "Experience not specified"}
             </span>
           </div>
+        </div>
+        {/* Salary Card */}
+        <div className="mt-6 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+          <div className="flex items-center justify-between p-5 sm:p-6">
+            <div>
+              <p className="text-sm font-medium text-slate-500">
+                Salary Package
+              </p>
+
+              <div className="mt-2 flex items-center gap-2">
+                <IndianRupee size={24} className="text-blue-600" />
+
+                <h2 className="text-2xl font-bold text-slate-900">
+                  {job.salary || "Not disclosed"}
+                </h2>
+              </div>
+
+              <p className="mt-1 text-xs text-slate-500">
+                Expected compensation for this position
+              </p>
+            </div>
+          </div>
+
+          <div className="h-1 w-full bg-blue-600"></div>
         </div>
         {/*Eligibility Card*/}
         <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">

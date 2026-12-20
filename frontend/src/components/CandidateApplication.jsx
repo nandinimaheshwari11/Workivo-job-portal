@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { apiFetch } from "../api";
 import { BriefcaseBusiness, MapPin, CalendarDays, Eye } from "lucide-react";
-
+import toast from "react-hot-toast";
 function CandidateApplication() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -47,10 +47,12 @@ function CandidateApplication() {
         setApplications((prev) =>
           prev.filter((application) => application._id !== id),
         );
+      } else {
+        toast.error(data.message || "Unable to withdraw application!");
       }
     } catch (error) {
       console.error(error);
-      alert("Server error");
+      toast.error("Server error. Please try again!");
     }
   };
   return (

@@ -2,7 +2,7 @@ import RecruiterHeader from "./RecruiterHeader";
 import RecruiterSidebar from "./RecruiterSidebar";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-
+import toast from "react-hot-toast";
 function PostJob() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -40,7 +40,7 @@ function PostJob() {
       const data = await response.json();
 
       if (response.ok && data.success) {
-        setSuccess("job posted succesfully");
+        toast.success("job posted succesfully");
         setFormData({
           jobTitle: "",
           companyName: "",
@@ -59,12 +59,11 @@ function PostJob() {
           },
         });
       } else {
-        setError(data.message || "Job post failed");
+        toast.error(data.message || "Job post failed");
       }
     } catch (error) {
       console.error("Job post error:", error);
-      console.log(error.message);
-      setError("unable to connect server");
+      toast.error("unable to connect server");
     } finally {
       //manage post job
       setLoading(false);

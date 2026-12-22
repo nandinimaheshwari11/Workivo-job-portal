@@ -26,7 +26,7 @@ function LoginC() {
       if (data.success) {
         localStorage.setItem("role", "candidate");
         toast.success("Login Successfully! Welcome to Workivo.");
-        navigate("/home", {
+        navigate("/", {
           state: {
             successMessage: "Login Successfully",
           },

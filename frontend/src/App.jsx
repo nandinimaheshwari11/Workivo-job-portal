@@ -18,13 +18,23 @@ import CandidateProfile from "./components/CandidateProfile";
 import ForgotPassword from "./components/ForgotPassword";
 import ResetPassword from "./components/ResetPassword";
 import { Toaster } from "react-hot-toast";
+
 function App() {
   return (
     <BrowserRouter>
-      <Toaster position="top-center" />
+      <Toaster
+        position="top-center"
+        containerStyle={{
+          position: "fixed",
+          top: "40%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+          zIndex: 99999,
+        }}
+      />
       <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/home" element={<Home />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/LandingPage" element={<LandingPage />} />
         <Route path="/register-candidate" element={<RegisterC />} />
         <Route path="/login-candidate" element={<LoginC />} />
         <Route path="/register-recruiter" element={<RegisterR />} />
@@ -44,6 +54,7 @@ function App() {
         <Route path="/myapplications" element={<CandidateApplication />} />
         <Route path="/company-profile" element={<CompanyProfile />} />
         <Route path="/candidate-profile" element={<CandidateProfile />} />
+        <Route path="/company-profile" element={<CompanyProfile />} />
       </Routes>
     </BrowserRouter>
   );

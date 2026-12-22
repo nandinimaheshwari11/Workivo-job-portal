@@ -11,7 +11,20 @@ function Home() {
   const [error, setError] = useState("");
   const [searchLocation, setSearchLocation] = useState("");
   const navigate = useNavigate();
-  const role = localStorage.getItem("role");
+  const token = localStorage.getItem("token");
+  const [role, setRole] = useState(localStorage.getItem("role"));
+
+  useEffect(() => {
+    const updateRole = () => {
+      setRole(localStorage.getItem("role"));
+    };
+
+    window.addEventListener("storage", updateRole);
+
+    return () => window.removeEventListener("storage", updateRole);
+  }, []);
+
+  const isLoggedIn = role === "recruiter" || role === "candidate";
   useEffect(() => {
     const getJobs = async () => {
       try {
@@ -82,37 +95,50 @@ function Home() {
       {/*Logo*/}
 
       {/* Logo and Recruiter Button */}
+      {/* Logo and Dashboard Buttons */}
       <div className="px-4 py-4 sm:px-6 sm:py-6 flex items-center justify-between gap-3">
         {/* Logo */}
-        <div className="px-4 py-4 flex items-center">
-          <div className="w-15 h-15 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8]!text-[#ffffff] text-2xl font-bold flex items-center justify-center">
+        <div className="flex items-center">
+          <div className="w-15 h-15 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8] text-white text-2xl font-bold flex items-center justify-center">
             W
           </div>
+
           <span className="text-2xl font-bold text-[#1554c7] ml-0.5">
             orkivo
           </span>
         </div>
 
-        {/* Recruiter Dashboard Button */}
-        {role === "recruiter" && (
-          <button
-            onClick={() => navigate("/recruiter-dashboard")}
-            className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer"
-          >
-            Recruiter Dashboard
-          </button>
-        )}
-        {/* Recruiter Dashboard Button */}
-        {role === "candidate" && (
-          <button
-            onClick={() => navigate("/candidate-dashboard")}
-            className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer"
-          >
-            Candidate Dashboard
-          </button>
-        )}
-      </div>
+        {/* Right Side Buttons */}
+        {/* Right Side Buttons */}
+        <div className="flex items-center justify-end gap-2">
+          {!isLoggedIn && (
+            <button
+              onClick={() => navigate("/LandingPage")}
+              className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer"
+            >
+              Login
+            </button>
+          )}
 
+          {isLoggedIn && role === "recruiter" && (
+            <button
+              onClick={() => navigate("/recruiter-dashboard")}
+              className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer"
+            >
+              Recruiter Dashboard
+            </button>
+          )}
+
+          {isLoggedIn && role === "candidate" && (
+            <button
+              onClick={() => navigate("/candidate-dashboard")}
+              className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer"
+            >
+              Candidate Dashboard
+            </button>
+          )}
+        </div>
+      </div>
       {/*Hero*/}
       <section className="px-10 pt-0.5">
         {/*small badge*/}
@@ -178,18 +204,11 @@ function Home() {
         ) : jobs.length === 0 ? (
           <p className="mt-6 text-center text-slate-700">No jobs posted yet.</p>
         ) : (
-          <div className="mt-6 cursor-pointer  grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="mt-6   grid grid-cols-1 gap-3 md:grid-cols-3">
             {jobs.map((job) => (
               <div
-                key={job._id}
-                onClick={() =>
-                  navigate(`/jobs/${job._id}`, {
-                    state: { from: "/home" },
-                  })
-                }
                 className="rounded-3xl bg-white p-4 sm:p-5 shadow-sm transition-all duration-300
-hover:opacity-70 hover:shadow-md
-cursor-pointer"
+              hover:shadow-md"
               >
                 {/* Job Title and Company */}
                 <div className="flex items-start gap-4">
@@ -233,11 +252,12 @@ cursor-pointer"
 
                 {/* Apply Button */}
                 <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    navigate(`/jobs/${job._id}`);
-                  }}
-                  className="mt-5 w-full rounded-full bg-blue-50 py-4 text-base font-semibold text-blue-600 transition hover:bg-blue-100 "
+                  onClick={() =>
+                    navigate(`/jobs/${job._id}`, {
+                      state: { from: "/" },
+                    })
+                  }
+                  className="mt-5 w-full rounded-full bg-blue-100 py-4 text-base font-semibold text-blue-800 transition hover:bg-blue-200 cursor-pointer"
                 >
                   Apply
                 </button>

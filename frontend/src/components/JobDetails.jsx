@@ -17,6 +17,7 @@ function JobDetails() {
   const [resume, setResume] = useState(null);
   const [message, setMessage] = useState("");
   const role = localStorage.getItem("role");
+  const [companyProfile, setCompanyProfile] = useState(null);
   //get id from URL
   const { id } = useParams();
   //store job data
@@ -49,7 +50,45 @@ function JobDetails() {
 
     fetchJob();
   }, [id]);
+  useEffect(() => {
+    const fetchCompany = async () => {
+      try {
+        const recruiterId =
+          typeof job.createdBy === "object" ? job.createdBy._id : job.createdBy;
+
+        if (!recruiterId) return;
+
+        const response = await fetch(
+          `http://localhost:8080/company/${recruiterId}`,
+        );
+
+        const data = await response.json();
+
+        if (response.ok) {
+          setCompanyProfile(data.company);
+        }
+      } catch (error) {
+        console.log("Company fetch error:", error);
+      }
+    };
+
+    if (job) fetchCompany();
+  }, [job]);
   const handleApply = async () => {
+    // Check login first
+    if (!role) {
+      toast.error("Please login first!");
+      setTimeout(() => navigate("/LandingPage"), 1000);
+      return;
+    }
+
+    // Check candidate role
+    if (role !== "candidate") {
+      toast.error("Only candidates can apply for jobs!");
+      return;
+    }
+
+    // Check resume
     if (!resume) {
       toast.error("Please upload your resume first!");
       return;
@@ -69,9 +108,16 @@ function JobDetails() {
       );
 
       const data = await response.json();
-      setMessage(data.message || "Application is not submitting.");
+
+      if (response.ok) {
+        toast.success("Job Successfully Applied!");
+        setResume(null);
+      } else {
+        toast.error(data.message || "Firstly Login in Workivo!");
+      }
     } catch (error) {
-      setMessage("Application submit gives error.");
+      console.error("Apply Error:", error);
+      toast.error("Unable to submit application!");
     }
   };
   if (loading) {
@@ -225,7 +271,31 @@ function JobDetails() {
             {job.requirement || "No addition requirements provided"}
           </p>
         </div>
-        {role === "candidate" && (
+        {/* Company Profile */}
+        {companyProfile && (
+          <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+            <h2 className="mb-5 text-xl font-bold text-slate-900">
+              About Company
+            </h2>
+
+            <h3 className="text-lg font-bold text-blue-700">
+              {companyProfile.companyName}
+            </h3>
+
+            <p className="mt-2 text-slate-600">{companyProfile.tagline}</p>
+
+            <p className="mt-3 text-slate-600">{companyProfile.about}</p>
+
+            <div className="mt-4 space-y-2 text-sm text-slate-600">
+              <p>Industry: {companyProfile.industry}</p>
+              <p>Location: {companyProfile.location}</p>
+              <p>Website: {companyProfile.website}</p>
+              <p>Company Size: {companyProfile.companySize}</p>
+              <p>Founded: {companyProfile.foundedYear}</p>
+            </div>
+          </div>
+        )}
+        {role !== "recruiter" && (
           <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
             <h2 className="mb-4 text-xl font-bold text-slate-900">
               Apply for this job
@@ -247,17 +317,12 @@ function JobDetails() {
               </span>
 
               <button
-                type="button"
                 onClick={handleApply}
-                className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700"
+                className="mt-5 w-full rounded-full bg-blue-100 py-4 text-base font-semibold text-blue-800 hover:bg-blue-200 cursor-pointer"
               >
-                Apply Now
+                Apply
               </button>
             </div>
-
-            {message && (
-              <p className="mt-3 text-sm text-slate-600">{message}</p>
-            )}
           </div>
         )}
       </div>

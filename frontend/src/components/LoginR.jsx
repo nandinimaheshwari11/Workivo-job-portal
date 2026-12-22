@@ -23,7 +23,10 @@ function LoginR() {
       const data = await response.json();
       if (data.success) {
         localStorage.setItem("role", "recruiter");
+        localStorage.setItem("username", data.user.username);
+
         toast.success("Login Successfully! Welcome to Workivo.");
+
         navigate("/recruiter-dashboard", {
           state: {
             successMessage: "Login Successfully",

@@ -18,14 +18,22 @@ function CandidateSidebar({ menuOpen, setMenuOpen }) {
 
   const handleLogout = async () => {
     try {
-      await apiFetch("/logout", {
+      const response = await apiFetch("/logout", {
         method: "POST",
       });
+
+      if (!response.ok) {
+        throw new Error("Logout failed");
+      }
+
+      localStorage.removeItem("role");
+      localStorage.removeItem("username");
+
       toast.success("Logged out successfully!");
-      navigate("/");
+      <Route path="/" element={<Home />} />;
     } catch (error) {
       toast.error("Logout failed. Please try again.");
-      console.log("Logout error:", error);
+      console.log(error.message);
     }
   };
   return (
@@ -79,7 +87,7 @@ function CandidateSidebar({ menuOpen, setMenuOpen }) {
           </Link>
 
           <Link
-            to="/home"
+            to="/"
             className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
           >
             <Home size={19} className="text-blue-600" />

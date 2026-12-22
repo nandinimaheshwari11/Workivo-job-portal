@@ -17,9 +17,17 @@ function RecruiterSidebar({ menuOpen, setMenuOpen }) {
 
   const handleLogout = async () => {
     try {
-      await apiFetch("/logout", {
+      const response = await apiFetch("/logout", {
         method: "POST",
       });
+
+      if (!response.ok) {
+        throw new Error("Logout failed");
+      }
+
+      localStorage.removeItem("role");
+      localStorage.removeItem("username");
+
       toast.success("Logged out successfully!");
       navigate("/");
     } catch (error) {
@@ -78,7 +86,7 @@ function RecruiterSidebar({ menuOpen, setMenuOpen }) {
           </Link>
 
           <Link
-            to="/home"
+            to="/"
             className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
           >
             <Home size={19} className="text-blue-600" />

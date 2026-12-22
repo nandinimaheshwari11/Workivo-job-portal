@@ -1,6 +1,7 @@
-import { Menu, Bell, ChevronDown } from "lucide-react";
+import { Menu, ChevronDown } from "lucide-react";
 
 function CandidateHeader({ setMenuOpen }) {
+  const username = localStorage.getItem("username") || "Recruiter Name";
   return (
     <>
       {/* Phone Header */}
@@ -19,16 +20,11 @@ function CandidateHeader({ setMenuOpen }) {
         </div>
 
         <div className="ml-auto flex items-center gap-4">
-          <Bell size={21} className="text-slate-600" />
-
           <div className="w-9 h-9 rounded-full bg-blue-500 text-white flex items-center justify-center font-semibold">
-            C
+            {username.charAt(0).toUpperCase()}
           </div>
           <div>
-            <p className="text-sm font-semibold text-slate-900">
-              Candidate Name
-            </p>
-
+            <p className="text-sm font-semibold text-slate-900">{username}</p>
             <p className="text-xs text-slate-500">Candidate</p>
           </div>
         </div>
@@ -37,8 +33,6 @@ function CandidateHeader({ setMenuOpen }) {
       {/* Laptop Header */}
       <header className="hidden sm:flex h-16 bg-white items-center justify-end px-6">
         <div className="flex items-center gap-4">
-          <Bell size={21} className="text-slate-600" />
-
           <div className="w-9 h-9 rounded-full bg-blue-500 text-white flex items-center justify-center font-semibold">
             C
           </div>

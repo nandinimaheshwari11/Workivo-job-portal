@@ -2,6 +2,7 @@ import { Briefcase, MapPin, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../api";
+import Footer from "./Footer";
 function Home() {
   //store jobs from backend
   const [jobs, setJobs] = useState([]);
@@ -99,7 +100,7 @@ function Home() {
       <div className="px-4 py-4 sm:px-6 sm:py-6 flex items-center justify-between gap-3">
         {/* Logo */}
         <div className="flex items-center">
-          <div className="w-15 h-15 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8] text-white text-2xl font-bold flex items-center justify-center">
+          <div className="w-15 h-15 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8]!text-[#ffffff] text-2xl font-bold flex items-center justify-center">
             W
           </div>
 
@@ -266,6 +267,7 @@ function Home() {
           </div>
         )}
       </section>
+      <Footer />
     </div>
   );
 }

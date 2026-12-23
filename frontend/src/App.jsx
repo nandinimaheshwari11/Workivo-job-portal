@@ -14,12 +14,11 @@ import RecruiterApplications from "./components/RecruiterApplications";
 import CandidateDashboard from "./components/CandidateDashboard";
 import CandidateApplication from "./components/CandidateApplication";
 import CompanyProfile from "./components/CompanyProfile";
-import CandidateProfile from "./components/CandidateProfile";
 import ForgotPassword from "./components/ForgotPassword";
 import ResetPassword from "./components/ResetPassword";
 import { Toaster } from "react-hot-toast";
 import ViewCandidateProfile from "./components/ViewCandidateProfile";
-
+import ViewCompanyProfile from "./components/ViewCompanyProfile";
 function App() {
   return (
     <BrowserRouter>
@@ -57,6 +56,10 @@ function App() {
         <Route
           path="/candidate-profile/:candidateId"
           element={<ViewCandidateProfile />}
+        />
+        <Route
+          path="/company-profile/:recruiterId"
+          element={<ViewCompanyProfile />}
         />
       </Routes>
     </BrowserRouter>

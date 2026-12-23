@@ -18,6 +18,7 @@ import CandidateProfile from "./components/CandidateProfile";
 import ForgotPassword from "./components/ForgotPassword";
 import ResetPassword from "./components/ResetPassword";
 import { Toaster } from "react-hot-toast";
+import ViewCandidateProfile from "./components/ViewCandidateProfile";
 
 function App() {
   return (
@@ -53,8 +54,10 @@ function App() {
         <Route path="/candidate-dashboard" element={<CandidateDashboard />} />
         <Route path="/myapplications" element={<CandidateApplication />} />
         <Route path="/company-profile" element={<CompanyProfile />} />
-        <Route path="/candidate-profile" element={<CandidateProfile />} />
-        <Route path="/company-profile" element={<CompanyProfile />} />
+        <Route
+          path="/candidate-profile/:candidateId"
+          element={<ViewCandidateProfile />}
+        />
       </Routes>
     </BrowserRouter>
   );

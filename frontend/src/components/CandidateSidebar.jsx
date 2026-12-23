@@ -30,7 +30,7 @@ function CandidateSidebar({ menuOpen, setMenuOpen }) {
       localStorage.removeItem("username");
 
       toast.success("Logged out successfully!");
-      <Route path="/" element={<Home />} />;
+      navigate("/");
     } catch (error) {
       toast.error("Logout failed. Please try again.");
       console.log(error.message);

@@ -8,6 +8,7 @@ import {
   ClipboardCheck,
   Target,
   UserRound,
+  Building2,
 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -54,25 +55,36 @@ function JobDetails() {
     const fetchCompany = async () => {
       try {
         const recruiterId =
-          typeof job.createdBy === "object" ? job.createdBy._id : job.createdBy;
+          typeof job?.createdBy === "object"
+            ? job.createdBy?._id
+            : job?.createdBy;
 
-        if (!recruiterId) return;
-
+        if (!recruiterId) {
+          console.log("Recruiter ID not found:", job);
+          return;
+        }
+        console.log("Recruiter ID:", recruiterId);
         const response = await fetch(
           `http://localhost:8080/company/${recruiterId}`,
         );
-
+        console.log("Company API Status:", response.status);
         const data = await response.json();
 
-        if (response.ok) {
+        console.log("Company Profile Data:", data);
+
+        if (response.ok && data.success) {
           setCompanyProfile(data.company);
+        } else {
+          console.log("Company fetch failed:", data.message);
         }
       } catch (error) {
         console.log("Company fetch error:", error);
       }
     };
 
-    if (job) fetchCompany();
+    if (job) {
+      fetchCompany();
+    }
   }, [job]);
   const handleApply = async () => {
     // Check login first
@@ -155,7 +167,6 @@ function JobDetails() {
             Back
           </button>
         </div>
-
         {/*Main job card*/}
         <div className="rounded-2xl border-t-4 border-blue-600 bg-white p-5 shadow-sm sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-cenetr">
@@ -222,7 +233,6 @@ function JobDetails() {
             {job.experience || "please Check the job requirements"}
           </p>
         </div>
-
         {/*Detail card*/}
         <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-4 flex items-center gap-4">
@@ -236,7 +246,6 @@ function JobDetails() {
             {job.company} is hiring for {job.title}.
           </p>
         </div>
-
         {/*job description card*/}
         <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-4 flex items-center gap-4">
@@ -271,30 +280,122 @@ function JobDetails() {
             {job.requirement || "No addition requirements provided"}
           </p>
         </div>
-        {/* Company Profile */}
-        {companyProfile && (
-          <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
-            <h2 className="mb-5 text-xl font-bold text-slate-900">
-              About Company
+
+        {/* About Company */}
+        <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          {/* Header */}
+          <div className="border-b border-slate-100 bg-gradient-to-r from-blue-50 to-white px-6 py-5">
+            <h2 className="text-xl font-bold text-slate-900">
+              About the Company
             </h2>
-
-            <h3 className="text-lg font-bold text-blue-700">
-              {companyProfile.companyName}
-            </h3>
-
-            <p className="mt-2 text-slate-600">{companyProfile.tagline}</p>
-
-            <p className="mt-3 text-slate-600">{companyProfile.about}</p>
-
-            <div className="mt-4 space-y-2 text-sm text-slate-600">
-              <p>Industry: {companyProfile.industry}</p>
-              <p>Location: {companyProfile.location}</p>
-              <p>Website: {companyProfile.website}</p>
-              <p>Company Size: {companyProfile.companySize}</p>
-              <p>Founded: {companyProfile.foundedYear}</p>
-            </div>
+            <p className="mt-1 text-sm text-slate-500">
+              Get to know your potential workplace
+            </p>
           </div>
-        )}
+
+          <div className="p-6 sm:p-8">
+            {companyProfile ? (
+              <>
+                {/* Company Identity */}
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-blue-100 bg-blue-50">
+                    {companyProfile.logo ? (
+                      <img
+                        src={companyProfile.logo}
+                        alt="Company Logo"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <Building2 size={35} className="text-blue-600" />
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl font-bold text-slate-900">
+                      {companyProfile.companyName}
+                    </h3>
+
+                    <p className="mt-1 text-sm font-medium text-blue-600">
+                      {companyProfile.tagline ||
+                        "Building opportunities together"}
+                    </p>
+
+                    <p className="mt-2 text-sm text-slate-500">
+                      {companyProfile.industry || "Industry not specified"}
+                    </p>
+                  </div>
+                </div>
+
+                {/* About */}
+                <div className="mt-7">
+                  <h4 className="text-base font-bold text-slate-900">
+                    About Us
+                  </h4>
+                  <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600">
+                    {companyProfile.about ||
+                      "No company description available."}
+                  </p>
+                </div>
+
+                {/* Company Information */}
+                <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {[
+                    { label: "Location", value: companyProfile.location },
+                    {
+                      label: "Company Size",
+                      value: companyProfile.companySize,
+                    },
+                    {
+                      label: "Founded Year",
+                      value: companyProfile.foundedYear,
+                    },
+                    {
+                      label: "Company Type",
+                      value: companyProfile.companyType,
+                    },
+                    { label: "Email", value: companyProfile.email },
+                    { label: "Phone", value: companyProfile.phone },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-xl bg-slate-50 p-4"
+                    >
+                      <p className="text-xs font-medium text-slate-500">
+                        {item.label}
+                      </p>
+                      <p className="mt-1 break-words text-sm font-semibold text-slate-800">
+                        {item.value || "Not specified"}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Specialties */}
+                {companyProfile.specialties?.length > 0 && (
+                  <div className="mt-7">
+                    <h4 className="mb-3 text-base font-bold text-slate-900">
+                      Specialties
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {companyProfile.specialties.map((item, index) => (
+                        <span
+                          key={index}
+                          className="rounded-full bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="py-6 text-center text-sm text-slate-500">
+                Company profile not available.
+              </p>
+            )}
+          </div>
+        </div>
         {role !== "recruiter" && (
           <div className="mt-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
             <h2 className="mb-4 text-xl font-bold text-slate-900">

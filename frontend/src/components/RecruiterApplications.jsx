@@ -186,6 +186,14 @@ function RecruiterApplications() {
                 >
                   View Resume
                 </button>
+                <button
+                  onClick={() =>
+                    navigate(`/candidate-profile/${application.applicant?._id}`)
+                  }
+                  className="mt-2 w-full rounded-lg border border-blue-600 bg-white px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50"
+                >
+                  View Candidate Profile
+                </button>
               </div>
             ))}
           </div>

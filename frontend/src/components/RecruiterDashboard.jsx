@@ -248,6 +248,17 @@ function RecruiterDashboard() {
                       Hired
                     </button>
                   </div>
+                  <button
+                    onClick={() => {
+                      window.open(
+                        `http://localhost:8080/applications/${application._id}/resume`,
+                        "_blank",
+                      );
+                    }}
+                    className="mt-3 w-full rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                  >
+                    View Resume
+                  </button>
                 </div>
               ))}
             </div>

@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080";
+const API_URL = "https://workivo-backend-myni.onrender.com";
 
 export const apiFetch = async (url, options = {}) => {
   let response = await fetch(`${API_URL}${url}`, {

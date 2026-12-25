@@ -120,7 +120,7 @@ function CandidateSidebar({ menuOpen, setMenuOpen }) {
         <div className="shrink-0 border-t border-slate-100 bg-white p-4">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50"
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-70 cursor-pointer"
           >
             <LogOut size={19} />
             <span>Logout</span>

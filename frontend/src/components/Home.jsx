@@ -6,10 +6,10 @@ import Footer from "./Footer";
 function Home() {
   //store jobs from backend
   const [jobs, setJobs] = useState([]);
-  const [currentPage, setCurrentPage] = useState([1]);
+  const [currentPage, setCurrentPage] = useState(1);
   const jobsPerPage = 6;
   const totalPages = Math.ceil(jobs.length / jobsPerPage);
-  const startIndex = (currentPage - 1) / jobsPerPage;
+  const startIndex = (currentPage - 1) * jobsPerPage;
   const currentJobs = jobs.slice(startIndex, startIndex + jobsPerPage);
 
   //check is job fetch or not
@@ -211,11 +211,26 @@ function Home() {
         ) : error ? (
           <p className="mt-6 text-red-600">{error}</p>
         ) : jobs.length === 0 ? (
-          <p className="mt-6 text-center text-slate-700">No jobs posted yet.</p>
+          <div className="mt-6 flex justify-center items-center gap-4">
+            <button
+              disabled
+              className="rounded-lg bg-blue-600 px-5 py-2 text-white font-medium opacity-40 cursor-pointer"
+            >
+              Previous
+            </button>
+
+            <button
+              disabled
+              className="rounded-lg bg-blue-600 px-5 py-2 text-white font-medium opacity-40 cursor-pointer"
+            >
+              Next
+            </button>
+          </div>
         ) : (
           <div className="mt-6   grid grid-cols-1 gap-3 md:grid-cols-3">
             {currentJobs.map((job) => (
               <div
+                key={job._id}
                 className="rounded-3xl bg-white p-4 sm:p-5 shadow-sm transition-all duration-300
               hover:shadow-md"
               >
@@ -279,7 +294,7 @@ function Home() {
                     setCurrentPage((prev) => Math.max(prev - 1, 1))
                   }
                   disabled={currentPage === 1}
-                  className="rounded-lg bg-blue-600 px-5 py-2 text-white font-medium hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="rounded-lg bg-blue-600 px-5 py-2 text-white font-medium hover:bg-blue-700 cursor-pointer disabled:opacity-40 "
                 >
                   Previous
                 </button>
@@ -289,7 +304,7 @@ function Home() {
                     setCurrentPage((prev) => Math.min(prev + 1, totalPages))
                   }
                   disabled={currentPage === totalPages}
-                  className="rounded-lg bg-blue-600 px-5 py-2 text-white font-medium hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="rounded-lg bg-blue-600 px-5 py-2 text-white font-medium hover:bg-blue-700 cursor-pointer disabled:opacity-40 "
                 >
                   Next
                 </button>

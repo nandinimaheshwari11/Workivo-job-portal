@@ -159,7 +159,7 @@ module.exports.loginRecruiter = async (req, res) => {
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: "Invalid recruiter username or password",
+        message: "Invalid recruiter email or password",
       });
     }
 
@@ -168,7 +168,7 @@ module.exports.loginRecruiter = async (req, res) => {
     if (!isValid) {
       return res.status(401).json({
         success: false,
-        message: "Invalid recruiter username or password",
+        message: "Invalid recruiter email or password",
       });
     }
 
@@ -276,8 +276,8 @@ module.exports.refresh = (req, res) => {
     //save new Access Token in cookie
     res.cookie("accessToken", newAccessToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
       maxAge: 15 * 60 * 1000,
     });
     res.json({

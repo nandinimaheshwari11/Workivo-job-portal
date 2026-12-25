@@ -218,10 +218,11 @@ module.exports.logout = (req, res) => {
     secure: true,
     sameSite: "none",
   });
+
   res.clearCookie("refreshToken", {
     httpOnly: true,
     secure: true,
-    sameSite: none,
+    sameSite: "none",
   });
   res.json({
     success: true,

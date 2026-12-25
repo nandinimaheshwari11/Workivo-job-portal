@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, BriefcaseBusiness, UserRound } from "lucide-react";
+import { BriefcaseBusiness, UserRound } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 import RecruiterSidebar from "./RecruiterSidebar";
 import { apiFetch } from "../api";
@@ -65,14 +65,6 @@ function RecruiterApplications() {
       <RecruiterSidebar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
       <main className="p-4 sm:ml-60 sm:p-6">
-        <button
-          onClick={() => navigate("/recruiter-dashboard")}
-          className="mb-4 flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-800"
-        >
-          <ArrowLeft size={18} />
-          Back to Dashboard
-        </button>
-
         <h1 className="text-3xl font-bold text-slate-900">Job Applications</h1>
         <p className="mt-2 mb-6 text-sm text-slate-500">
           View applications submitted for your job postings.

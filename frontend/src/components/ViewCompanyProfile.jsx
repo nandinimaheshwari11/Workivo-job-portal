@@ -9,7 +9,6 @@ import {
   BriefcaseBusiness,
   Calendar,
   Users,
-  ArrowLeft,
 } from "lucide-react";
 import toast from "react-hot-toast";
 

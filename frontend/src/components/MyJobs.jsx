@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BriefcaseBusiness, MapPin, ArrowLeft, Search } from "lucide-react";
+import { BriefcaseBusiness, MapPin, Search } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 import RecruiterSidebar from "./RecruiterSidebar";
 import { apiFetch } from "../api";
@@ -92,14 +92,6 @@ function MyJobs() {
         {/* Page heading */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <button
-              onClick={() => navigate("/recruiter-dashboard")}
-              className="mb-3 flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-800"
-            >
-              <ArrowLeft size={18} />
-              Back to Dashboard
-            </button>
-
             <h1 className="text-3xl font-bold text-slate-900">My Jobs</h1>
             <p className="mt-2 text-sm text-slate-500">
               View and manage all your job postings.

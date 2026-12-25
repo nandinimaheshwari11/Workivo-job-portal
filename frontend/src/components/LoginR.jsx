@@ -1,8 +1,10 @@
-import { Mail, Lock, Eye } from "lucide-react";
+import { Mail, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { apiFetch } from "../api";
+
 function LoginR() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -12,17 +14,13 @@ function LoginR() {
   const handleSumbit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch(
-        "https://workivo-backend-myni.onrender.com/loginRecruiter",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include",
-          body: JSON.stringify(formData),
+      const response = await apiFetch("/loginRecruiter", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify(formData),
+      });
       const data = await response.json();
       if (data.success) {
         localStorage.setItem("role", "recruiter");

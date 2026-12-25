@@ -6,6 +6,12 @@ import Footer from "./Footer";
 function Home() {
   //store jobs from backend
   const [jobs, setJobs] = useState([]);
+  const [currentPage, setCurrentPage] = useState([1]);
+  const jobsPerPage = 6;
+  const totalPages = Math.ceil(jobs.length / jobsPerPage);
+  const startIndex = (currentPage - 1) / jobsPerPage;
+  const currentJobs = jobs.slice(startIndex, startIndex + jobsPerPage);
+
   //check is job fetch or not
   const [loading, setLoading] = useState(true);
   const [searchTitle, setSearchTitle] = useState("");
@@ -57,7 +63,7 @@ function Home() {
     try {
       setLoading(true);
       setError("");
-
+      setCurrentPage(1);
       const params = new URLSearchParams();
 
       if (searchTitle.trim()) {
@@ -208,7 +214,7 @@ function Home() {
           <p className="mt-6 text-center text-slate-700">No jobs posted yet.</p>
         ) : (
           <div className="mt-6   grid grid-cols-1 gap-3 md:grid-cols-3">
-            {jobs.map((job) => (
+            {currentJobs.map((job) => (
               <div
                 className="rounded-3xl bg-white p-4 sm:p-5 shadow-sm transition-all duration-300
               hover:shadow-md"
@@ -266,6 +272,29 @@ function Home() {
                 </button>
               </div>
             ))}
+            {totalPages > 1 && (
+              <div className="col-span-full mt-8 flex justify-center items-center gap-4">
+                <button
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.max(prev - 1, 1))
+                  }
+                  disabled={currentPage === 1}
+                  className="rounded-lg bg-blue-600 px-5 py-2 text-white font-medium hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  Previous
+                </button>
+
+                <button
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                  }
+                  disabled={currentPage === totalPages}
+                  className="rounded-lg bg-blue-600 px-5 py-2 text-white font-medium hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
         )}
       </section>

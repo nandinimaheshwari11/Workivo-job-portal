@@ -29,14 +29,17 @@ function PostJob() {
     setError("");
     setSuccess("");
     try {
-      const response = await fetch("http://localhost:8080/jobs", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://workivo-backend-myni.onrender.com/jobs",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify(formData),
         },
-        credentials: "include",
-        body: JSON.stringify(formData),
-      });
+      );
       const data = await response.json();
 
       if (response.ok && data.success) {

@@ -29,9 +29,12 @@ function EditJob() {
       setError("");
 
       try {
-        const response = await fetch(`http://localhost:8080/jobs/${id}`, {
-          credentials: "include",
-        });
+        const response = await fetch(
+          `https://workivo-backend-myni.onrender.com/jobs/${id}`,
+          {
+            credentials: "include",
+          },
+        );
 
         const data = await response.json();
 
@@ -71,19 +74,22 @@ function EditJob() {
     setError("");
     setSuccess("");
     try {
-      const response = await fetch(`http://localhost:8080/jobs/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `https://workivo-backend-myni.onrender.com/jobs/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          //old value get use title and comapny name bcz  it is different from model
+          body: JSON.stringify({
+            ...formData,
+            title: formData.jobTitle,
+            company: formData.companyName,
+          }),
         },
-        credentials: "include",
-        //old value get use title and comapny name bcz  it is different from model
-        body: JSON.stringify({
-          ...formData,
-          title: formData.jobTitle,
-          company: formData.companyName,
-        }),
-      });
+      );
       const data = await response.json();
       if (response.ok && data.success) {
         toast.success("job updated succesfully");

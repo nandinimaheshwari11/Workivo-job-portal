@@ -178,7 +178,7 @@ function RecruiterApplications() {
                 <button
                   onClick={() => {
                     window.open(
-                      `http://localhost:8080/applications/${application._id}/resume`,
+                      `https://workivo-backend-myni.onrender.com/applications/${application._id}/resume`,
                       "_blank",
                     );
                   }}

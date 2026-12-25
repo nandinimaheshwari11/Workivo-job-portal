@@ -29,7 +29,9 @@ function Home() {
   useEffect(() => {
     const getJobs = async () => {
       try {
-        const response = await fetch("http://localhost:8080/jobs");
+        const response = await fetch(
+          "https://workivo-backend-myni.onrender.com/jobs",
+        );
         const data = await response.json();
 
         if (response.ok && data.success) {

@@ -15,13 +15,16 @@ function RegisterC() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:8080/registerUser", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://workivo-backend-myni.onrender.com/registerUser",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
         },
-        body: JSON.stringify(formData),
-      });
+      );
 
       const data = await response.json();
       if (data.success) {

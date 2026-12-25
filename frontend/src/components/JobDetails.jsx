@@ -32,7 +32,9 @@ function JobDetails() {
   useEffect(() => {
     const fetchJob = async () => {
       try {
-        const response = await fetch(`http://localhost:8080/jobs/${id}`);
+        const response = await fetch(
+          `https://workivo-backend-myni.onrender.com/jobs/${id}`,
+        );
 
         const data = await response.json();
 
@@ -64,7 +66,7 @@ function JobDetails() {
         }
         console.log("Recruiter ID:", recruiterId);
         const response = await fetch(
-          `http://localhost:8080/company/${recruiterId}`,
+          `https://workivo-backend-myni.onrender.com/company/${recruiterId}`,
         );
         console.log("Company API Status:", response.status);
         const data = await response.json();
@@ -110,7 +112,7 @@ function JobDetails() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/applications/${id}/apply`,
+        `https://workivo-backend-myni.onrender.com/applications/${id}/apply`,
         {
           method: "POST",
           credentials: "include",

@@ -27,7 +27,7 @@ function ResetPassword() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/reset-password/${token}`,
+        `https://workivo-backend-myni.onrender.com/reset-password/${token}`,
         {
           method: "POST",
           headers: {

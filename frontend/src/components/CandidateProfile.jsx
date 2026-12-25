@@ -227,7 +227,7 @@ function CandidateProfile() {
                     <img
                       src={
                         profile.photo
-                          ? `http://localhost:8080${profile.photo}`
+                          ? `https://workivo-backend-myni.onrender.com${profile.photo}`
                           : "https://ui-avatars.com/api/?name=Candidate"
                       }
                       alt="Profile"
@@ -529,7 +529,7 @@ function CandidateProfile() {
 
               {profile.resume && (
                 <a
-                  href={`http://localhost:8080${profile.resume}`}
+                  href={`https://workivo-backend-myni.onrender.com${profile.resume}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 hover:underline"

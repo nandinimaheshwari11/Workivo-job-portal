@@ -24,7 +24,7 @@ function ViewCompanyProfile() {
     const fetchCompany = async () => {
       try {
         const response = await fetch(
-          `http://localhost:8080/company/${recruiterId}`,
+          `https://workivo-backend-myni.onrender.com/company/${recruiterId}`,
         );
 
         const data = await response.json();

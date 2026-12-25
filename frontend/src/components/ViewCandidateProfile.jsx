@@ -51,7 +51,7 @@ function ViewCandidateProfile() {
           <div className="flex flex-col sm:flex-row items-center sm:items-end gap-6">
             {candidate.photo ? (
               <img
-                src={`http://localhost:8080${candidate.photo}`}
+                src={`https://workivo-backend-myni.onrender.com${candidate.photo}`}
                 className="w-32 h-32 rounded-2xl object-cover border-4 border-white/20 shadow-xl"
                 alt="Candidate"
               />

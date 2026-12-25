@@ -28,9 +28,12 @@ function CompanyProfile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await fetch("http://localhost:8080/company/profile", {
-          credentials: "include",
-        });
+        const res = await fetch(
+          "https://workivo-backend-myni.onrender.com/company/profile",
+          {
+            credentials: "include",
+          },
+        );
 
         const data = await res.json();
 
@@ -62,18 +65,21 @@ function CompanyProfile() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8080/company/profile", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({
-          ...formData,
-          specialties: formData.specialties
-            .split(",")
-            .map((item) => item.trim())
-            .filter(Boolean),
-        }),
-      });
+      const res = await fetch(
+        "https://workivo-backend-myni.onrender.com/company/profile",
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            ...formData,
+            specialties: formData.specialties
+              .split(",")
+              .map((item) => item.trim())
+              .filter(Boolean),
+          }),
+        },
+      );
 
       const data = await res.json();
 

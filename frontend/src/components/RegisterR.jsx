@@ -17,13 +17,16 @@ function RegisterR() {
   const handleSumbit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch("http://localhost:8080/registerRecruiter", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://workivo-backend-myni.onrender.com/registerRecruiter",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
         },
-        body: JSON.stringify(formData),
-      });
+      );
       const data = await response.json();
 
       if (data.success) {

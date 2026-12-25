@@ -26,7 +26,11 @@ mongoose
 const app = express();
 app.use(
   cors({
-    origin: ["http://localhost:5173", "https://workivo.vercel.app"],
+    origin: [
+      "http://localhost:5173",
+      "https://workivo.vercel.app",
+      "https://workivo-job-portal-seven.vercel.app",
+    ],
     credentials: true,
   }),
 );

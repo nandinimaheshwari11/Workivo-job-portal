@@ -48,12 +48,12 @@ function RecruiterSidebar({ menuOpen, setMenuOpen }) {
       {/* Sidebar */}
       <aside
         className={`
-          fixed left-0 top-0 z-50 w-60 h-screen bg-white
-          flex flex-col
-          transition-transform duration-300
-          ${menuOpen ? "translate-x-0" : "-translate-x-full"}
-          sm:translate-x-0
-        `}
+  fixed inset-y-0 left-0 z-50 w-60 h-[100dvh] overflow-hidden bg-white
+  flex flex-col
+  transition-transform duration-300
+  ${menuOpen ? "translate-x-0" : "-translate-x-full"}
+  sm:translate-x-0
+`}
       >
         {/* Logo */}
         <div className="h-16 flex items-center px-6 ">
@@ -76,7 +76,7 @@ function RecruiterSidebar({ menuOpen, setMenuOpen }) {
         </div>
 
         {/* Menu */}
-        <nav className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2">
+        <nav className="flex-1 min-h-0 overflow-y-auto p-4 pb-24 space-y-2">
           <Link
             to="/recruiter-dashboard"
             className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"

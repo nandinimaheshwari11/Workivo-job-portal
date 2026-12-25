@@ -77,7 +77,7 @@ function CandidateSidebar({ menuOpen, setMenuOpen }) {
         </div>
 
         {/* Menu */}
-        <nav className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2">
+        <nav className="flex-1 min-h-0 overflow-y-auto p-4 pb-24 space-y-2">
           <Link
             to="/candidate-dashboard"
             className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
@@ -117,10 +117,10 @@ function CandidateSidebar({ menuOpen, setMenuOpen }) {
         </nav>
 
         {/* Logout */}
-        <div className="shrink-0 border-t border-slate-100 bg-white p-4">
+        <div className="absolute bottom-0 left-0 right-0 z-10 border-t border-slate-100 bg-white p-4">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-70 cursor-pointer"
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50"
           >
             <LogOut size={19} />
             <span>Logout</span>

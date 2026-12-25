@@ -1,4 +1,4 @@
-import { Mail, Lock, Eye } from "lucide-react";
+import { Mail, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -13,17 +13,13 @@ function LoginC() {
     e.preventDefault();
 
     try {
-      const response = await fetch(
-        "https://workivo-backend-myni.onrender.com/loginUser",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include",
-          body: JSON.stringify(formData),
+      const response = await apiFetch("/loginUser", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify(formData),
+      });
 
       const data = await response.json();
       if (data.success) {

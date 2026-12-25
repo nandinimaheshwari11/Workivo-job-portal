@@ -1,8 +1,9 @@
-import { User, Mail, Lock, Eye } from "lucide-react";
+import { User, Mail, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { apiFetch } from "../api";
 function RegisterC() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -15,16 +16,13 @@ function RegisterC() {
     e.preventDefault();
 
     try {
-      const response = await fetch(
-        "https://workivo-backend-myni.onrender.com/registerUser",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
+      const response = await apiFetch("/registerUser", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify(formData),
+      });
 
       const data = await response.json();
       if (data.success) {
@@ -135,7 +133,6 @@ function RegisterC() {
               placeholder="password"
               className="ml-5 w-full bg-transparent text-lg text-slate-700 outline-none"
             />
-            <Eye className="h-7 w-7 cursor-pointer text-slate-400" />
           </div>
         </div>
         {/*SignUp*/}

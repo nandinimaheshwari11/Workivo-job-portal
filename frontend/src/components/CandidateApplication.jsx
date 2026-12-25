@@ -4,7 +4,7 @@ import CandidateHeader from "./CandidateHeader";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { apiFetch } from "../api";
-import { BriefcaseBusiness, MapPin, CalendarDays, Eye } from "lucide-react";
+import { BriefcaseBusiness, MapPin, CalendarDays } from "lucide-react";
 import toast from "react-hot-toast";
 function CandidateApplication() {
   const [menuOpen, setMenuOpen] = useState(false);

@@ -2,6 +2,7 @@ import { Mail, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { apiFetch } from "../api";
 import toast from "react-hot-toast";
 function LoginC() {
   const navigate = useNavigate();

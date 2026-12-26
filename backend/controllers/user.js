@@ -2,24 +2,12 @@ const User = require("../models/user");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 const path = require("path");
+
 //create connection to send email
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-});
-transporter.verify((error, success) => {
-  if (error) {
-    console.log("EMAIL CONNECTION ERROR:", error);
-  } else {
-    console.log("EMAIL SERVER READY");
-  }
-});
-//register
+const resend = new Resend(process.env.RESEND_API_KEY);
+
 module.exports.registerUser = async (req, res) => {
   try {
     const { username, password, email, avatar } = req.body;
@@ -337,17 +325,21 @@ module.exports.forgotPassword = async (req, res) => {
     const resetLink = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
 
     // 7. Email send karna
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: user.email,
+    const { data, error } = await resend.emails.send({
+      from: process.env.RESEND_FROM_EMAIL,
+      to: [user.email],
       subject: "Workivo - Reset Password",
       html: `
-        <h2>Reset Your Workivo Password</h2>
-        <p>Click the link below to reset your password.</p>
-        <a href="${resetLink}">Reset Password</a>
-        <p>This link will expire in 15 minutes.</p>
-      `,
+    <h2>Reset Your Workivo Password</h2>
+    <p>Click the link below to reset your password:</p>
+    <a href="${resetLink}">Reset Password</a>
+    <p>This link will expire in 15 minutes.</p>
+  `,
     });
+
+    if (error) {
+      throw new Error(error.message);
+    }
 
     // 8. Success response
     res.status(200).json({

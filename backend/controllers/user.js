@@ -327,7 +327,7 @@ module.exports.forgotPassword = async (req, res) => {
     );
 
     // 6. Reset link create karna
-    const resetLink = `http://localhost:5173/reset-password/${resetToken}`;
+    const resetLink = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
 
     // 7. Email send karna
     await transporter.sendMail({

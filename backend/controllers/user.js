@@ -12,6 +12,13 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS,
   },
 });
+transporter.verify((error, success) => {
+  if (error) {
+    console.log("EMAIL CONNECTION ERROR:", error);
+  } else {
+    console.log("EMAIL SERVER READY");
+  }
+});
 //register
 module.exports.registerUser = async (req, res) => {
   try {

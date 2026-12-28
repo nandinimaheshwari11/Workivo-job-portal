@@ -78,17 +78,83 @@ module.exports.registerRecruiter = async (req, res) => {
     });
   }
 };
-//login
-module.exports.loginCommon = async (req, res) => {
+//login User
+module.exports.loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email, role: "candidate" });
+    //check user not found
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid Username and Password",
+      });
+    }
+    const isValid = await bcrypt.compare(password, user.password);
+    //if user found check password validation
+    if (!isValid) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid Username and Password",
+      });
+    }
+    //get Access token from server(jwt)
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "15m",
+    });
+    //Access Token Save in Cookies
+    res.cookie("accessToken", token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
+      maxAge: 15 * 60 * 1000,
+    });
+    //get Refresh Token from Server
+    const refreshToken = jwt.sign(
+      { userId: user._id },
+      process.env.JWT_SECRET_REFRESH,
+      { expiresIn: "7d" },
+    );
+
+    //Save Refresh Token
+    res.cookie("refreshToken", refreshToken, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
+    //send response
+    res.json({
+      success: true,
+      message: "Candidate login successful",
+      user: {
+        username: user.username,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+//login recruiter
+module.exports.loginRecruiter = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    const user = await User.findOne({
+      email,
+      role: "recruiter",
+    });
 
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Invalid recruiter email or password",
       });
     }
 
@@ -97,7 +163,7 @@ module.exports.loginCommon = async (req, res) => {
     if (!isValid) {
       return res.status(401).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Invalid recruiter email or password",
       });
     }
 
@@ -111,41 +177,37 @@ module.exports.loginCommon = async (req, res) => {
       { expiresIn: "7d" },
     );
 
-    const cookieOptions = {
+    res.cookie("accessToken", token, {
       httpOnly: true,
       secure: true,
       sameSite: "none",
-    };
-
-    res.cookie("accessToken", token, {
-      ...cookieOptions,
       maxAge: 15 * 60 * 1000,
     });
 
     res.cookie("refreshToken", refreshToken, {
-      ...cookieOptions,
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
-
-    return res.status(200).json({
+    res.json({
       success: true,
-      message: "Login successful",
+      message: "Recruiter login successful",
       user: {
         username: user.username,
         email: user.email,
-        role: user.role,
       },
     });
   } catch (error) {
-    console.log("Login Error:", error);
-
-    return res.status(500).json({
+    res.status(500).json({
       success: false,
-      message: "Something went wrong",
+      message: error.message,
     });
   }
 };
+//logout
 module.exports.logout = (req, res) => {
+  //to clear cookie
   res.clearCookie("accessToken", {
     httpOnly: true,
     secure: true,
@@ -157,8 +219,7 @@ module.exports.logout = (req, res) => {
     secure: true,
     sameSite: "none",
   });
-
-  return res.status(200).json({
+  res.json({
     success: true,
     message: "Logout successful",
   });

@@ -1,6 +1,7 @@
 import RegisterC from "./components/RegisterC";
-import Login from "./components/Login";
+import LoginC from "./components/LoginC";
 import RegisterR from "./components/RegisterR";
+import LoginR from "./components/LoginR";
 import Home from "./components/Home";
 import RecruiterDashboard from "./components/RecruiterDashboard";
 import PostJob from "./components/PostJob";
@@ -36,8 +37,9 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/LandingPage" element={<LandingPage />} />
         <Route path="/register-candidate" element={<RegisterC />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/login-candidate" element={<LoginC />} />
         <Route path="/register-recruiter" element={<RegisterR />} />
+        <Route path="/login-recruiter" element={<LoginR />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/recruiter-dashboard" element={<RecruiterDashboard />} />

@@ -159,7 +159,22 @@ function Home() {
               Login
             </button>
           )}
-
+          {!isLoggedIn && (
+            <button
+              onClick={() => navigate("/login-candidate")}
+              className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:opacity-90 transition"
+            >
+              Login Candidate
+            </button>
+          )}
+          {!isLoggedIn && (
+            <button
+              onClick={() => navigate("/login-recruiter")}
+              className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:opacity-90 transition"
+            >
+              Login Recruiter
+            </button>
+          )}
           {isLoggedIn && role === "recruiter" && (
             <button
               onClick={() => navigate("/recruiter-dashboard")}

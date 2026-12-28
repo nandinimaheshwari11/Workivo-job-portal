@@ -12,7 +12,7 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Common Login Function
+  // Login Function
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -37,21 +37,17 @@ function Login() {
 
       const role = data.user?.role || data.role;
 
-      if (role === "candidate") {
-        localStorage.setItem("role", "candidate");
-        localStorage.setItem("username", data.user?.username || "");
-
-        toast.success("Candidate login successful!");
-        navigate("/candidate-dashboard");
-      } else if (role === "recruiter") {
-        localStorage.setItem("role", "recruiter");
-        localStorage.setItem("username", data.user?.username || "");
-
-        toast.success("Recruiter login successful!");
-        navigate("/recruiter-dashboard");
-      } else {
-        toast.error("User role not found");
+      // Candidate card par sirf candidate login
+      if (role !== "candidate") {
+        toast.error("Please use Recruiter Login for recruiter account.");
+        return;
       }
+
+      localStorage.setItem("role", "candidate");
+      localStorage.setItem("username", data.user?.username || "");
+
+      toast.success("Candidate login successful!");
+      navigate("/candidate-dashboard");
     } catch (error) {
       console.error("Login error:", error);
       toast.error("Something went wrong. Please try again.");
@@ -157,15 +153,6 @@ function Login() {
               className="font-semibold text-[#1747b8] hover:underline"
             >
               Candidate Signup
-            </Link>
-
-            <span className="text-slate-400">|</span>
-
-            <Link
-              to="/register-recruiter"
-              className="font-semibold text-[#1747b8] hover:underline"
-            >
-              Recruiter Signup
             </Link>
           </div>
         </div>

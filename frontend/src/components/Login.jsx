@@ -13,26 +13,24 @@ function Login() {
   const [loading, setLoading] = useState(false);
 
   // Common Login Function
+
   const handleLogin = async (e) => {
     e.preventDefault();
 
     try {
       setLoading(true);
 
-      const res = await apiFetch("/login", {
+      const response = await apiFetch("/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          email,
-          password,
-        }),
+        body: JSON.stringify({ email, password }),
       });
 
-      const data = await res.json();
+      const data = await response.json();
 
-      if (!res.ok) {
+      if (!response.ok) {
         toast.error(data.message || "Invalid email or password");
         return;
       }

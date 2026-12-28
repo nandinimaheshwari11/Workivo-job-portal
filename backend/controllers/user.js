@@ -2,7 +2,6 @@ const User = require("../models/user");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const { Resend } = require("resend");
-const Company = require("../models/company");
 //create connection to send email
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -531,9 +530,8 @@ module.exports.uploadProfilePhoto = async (req, res) => {
     });
   }
 };
+//Upload company photo
 const Company = require("../models/company");
-//Company Profile
-
 module.exports.uploadCompanyLogo = async (req, res) => {
   try {
     if (!req.file) {

@@ -6,7 +6,16 @@ const {
   saveCompanyProfile,
   getPublicCompanyProfile,
 } = require("../controllers/companyController");
+const { uploadCompanyLogo } = require("../controllers/user");
+const upload = require("../middleware/companyUpload");
 
+router.post(
+  "/logo",
+  auth,
+  recruiterAuth,
+  upload.single("logo"),
+  uploadCompanyLogo,
+);
 const recruiterAuth = require("../middleware/recruiterAuth");
 
 // GET COMPANY PROFILE

@@ -533,6 +533,46 @@ module.exports.uploadProfilePhoto = async (req, res) => {
     });
   }
 };
+const Company = require("../models/company");
+//Company Profile
+module.exports.uploadCompanyLogo = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select a company photo",
+      });
+    }
+
+    const logoPath = `/uploads/${req.file.filename}`;
+
+    const company = await Company.findOneAndUpdate(
+      { recruiter: req.userId },
+      { $set: { logo: logoPath } },
+      { new: true },
+    );
+
+    if (!company) {
+      return res.status(404).json({
+        success: false,
+        message: "Please create company profile first",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Company photo uploaded successfully",
+      logo: company.logo,
+    });
+  } catch (error) {
+    console.log("Company Logo Error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Company photo upload failed",
+    });
+  }
+};
 // Upload Candidate Resume
 module.exports.uploadProfileResume = async (req, res) => {
   try {

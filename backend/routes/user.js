@@ -14,10 +14,10 @@ router.post(
   validate(registerSchema),
   controller.registerRecruiter,
 );
-router.post("/loginUser", validate(loginSchema), controller.loginUser);
+router.post("/login-user", validate(loginSchema), controller.loginUser);
 
 router.post(
-  "/loginRecruiter",
+  "/login-recruiter",
   validate(loginSchema),
   controller.loginRecruiter,
 );

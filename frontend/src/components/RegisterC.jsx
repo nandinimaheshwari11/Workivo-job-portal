@@ -34,7 +34,7 @@ function RegisterC() {
       if (data.success) {
         toast.success("Account created successfully!");
 
-        navigate("/loginUser", {
+        navigate("/login-user", {
           state: {
             successMessage: "SignUp Successfully",
           },
@@ -194,7 +194,7 @@ function RegisterC() {
           <p className="pt-1 text-center text-xs text-slate-600">
             Already have an account?
             <Link
-              to="/loginUser"
+              to="/login-user"
               className="ml-1.5 font-bold text-blue-700 hover:text-blue-900 hover:underline"
             >
               Login

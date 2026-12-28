@@ -20,7 +20,7 @@ function Login() {
     try {
       setLoading(true);
 
-      const response = await apiFetch("/loginUser", {
+      const response = await apiFetch("/login-user", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

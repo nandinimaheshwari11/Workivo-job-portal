@@ -40,7 +40,7 @@ function RegisterR() {
 
       if (data.success) {
         toast.success("Recruiter Account created successfully!");
-        navigate("/loginRecruiter", {
+        navigate("/login-recruiter", {
           state: {
             successMessage: "SignUp Successfully",
           },
@@ -199,7 +199,7 @@ function RegisterR() {
           <p className="pt-1 text-center text-xs text-slate-600">
             Already have an account?
             <Link
-              to="/loginRecruiter"
+              to="/login-recruiter"
               className="ml-1.5 font-bold text-blue-700 hover:text-blue-900 hover:underline"
             >
               Login

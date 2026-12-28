@@ -150,35 +150,30 @@ function Home() {
         </div>
 
         {/* Navbar Buttons */}
-        <div className="flex items-center gap-3">
+        {/* Navbar Buttons */}
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
           {!isLoggedIn && (
-            <button
-              onClick={() => navigate("/Login")}
-              className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:opacity-90 transition"
-            >
-              Login
-            </button>
+            <>
+              <button
+                onClick={() => navigate("/login-candidate")}
+                className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-3 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md hover:opacity-90 transition whitespace-nowrap"
+              >
+                Candidate Login
+              </button>
+
+              <button
+                onClick={() => navigate("/login-recruiter")}
+                className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-3 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md hover:opacity-90 transition whitespace-nowrap"
+              >
+                Recruiter Login
+              </button>
+            </>
           )}
-          {!isLoggedIn && (
-            <button
-              onClick={() => navigate("/login-candidate")}
-              className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:opacity-90 transition"
-            >
-              Login Candidate
-            </button>
-          )}
-          {!isLoggedIn && (
-            <button
-              onClick={() => navigate("/login-recruiter")}
-              className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:opacity-90 transition"
-            >
-              Login Recruiter
-            </button>
-          )}
+
           {isLoggedIn && role === "recruiter" && (
             <button
               onClick={() => navigate("/recruiter-dashboard")}
-              className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-5 py-2.5 text-sm font-semibold text-white shadow-md"
+              className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md whitespace-nowrap"
             >
               Recruiter Dashboard
             </button>
@@ -187,7 +182,7 @@ function Home() {
           {isLoggedIn && role === "candidate" && (
             <button
               onClick={() => navigate("/candidate-dashboard")}
-              className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-5 py-2.5 text-sm font-semibold text-white shadow-md"
+              className="rounded-lg cursor-pointer bg-gradient-to-r from-[#2563eb] to-[#1747b8] px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md whitespace-nowrap"
             >
               Candidate Dashboard
             </button>

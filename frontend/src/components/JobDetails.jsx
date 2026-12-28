@@ -81,7 +81,7 @@ function JobDetails() {
   const handleApply = async () => {
     if (!role) {
       toast.error("Please login first!");
-      setTimeout(() => navigate("/login"), 1000);
+      setTimeout(() => navigate("/login-user"), 1000);
       return;
     }
 

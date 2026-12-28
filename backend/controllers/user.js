@@ -132,6 +132,7 @@ module.exports.loginUser = async (req, res) => {
       user: {
         username: user.username,
         email: user.email,
+        role: user.role,
       },
     });
   } catch (error) {
@@ -196,6 +197,7 @@ module.exports.loginRecruiter = async (req, res) => {
       user: {
         username: user.username,
         email: user.email,
+        role: user.role,
       },
     });
   } catch (error) {

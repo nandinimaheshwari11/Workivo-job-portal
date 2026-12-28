@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import { apiFetch } from "../api";
 import toast from "react-hot-toast";
-import { BriefcaseBusiness, Eye, EyeOff, Mail, Lock } from "lucide-react";
 
 function LoginR() {
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ function LoginR() {
     try {
       setLoading(true);
 
-      const response = await apiFetch("/loginRecruiter", {
+      const response = await apiFetch("/login-recruiter", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -54,91 +54,78 @@ function LoginR() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f7fbff] px-4 py-8">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-blue-100 p-7 sm:p-9">
+    <div className="min-h-screen flex items-center justify-center px-4 py-5 bg-[#f7fbff]">
+      <div className="w-full max-w-[370px] rounded-[26px] p-5 sm:p-6 bg-gradient-to-br from-[#dceeff] via-[#d7eaff] to-[#c5dcff] border border-blue-200 shadow-[0_8px_30px_rgba(37,99,235,0.13)]">
         {/* Logo */}
-        <div className="flex justify-center mb-5">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#1747b8] text-white text-2xl font-bold flex items-center justify-center shadow-md">
+        <div className="flex items-center justify-center">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8] text-white text-xl font-bold flex items-center justify-center shadow-md">
             W
           </div>
+
+          <span className="text-2xl font-bold text-[#1554c7] ml-1">orkivo</span>
         </div>
 
         {/* Heading */}
-        <div className="text-center mb-7">
-          <div className="flex items-center justify-center gap-2 text-[#2563eb] mb-2">
-            <BriefcaseBusiness size={21} />
-            <span className="font-semibold text-sm">Recruiter Portal</span>
-          </div>
+        <div className="mt-3 text-center">
+          <h1 className="text-xl font-bold text-[#1747b8]">Welcome Back!</h1>
 
-          <h1 className="text-2xl font-bold text-gray-800">Welcome Back!</h1>
-
-          <p className="text-gray-500 text-sm mt-2">
-            Login to manage your jobs and find talent.
+          <p className="mt-1 text-xs text-slate-600">
+            Login to manage your jobs and find talent
           </p>
         </div>
 
-        {/* Form */}
-        <form onSubmit={handleLogin} className="space-y-5">
+        {/* Login Form */}
+        <form onSubmit={handleLogin} className="mt-5 space-y-3">
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-xs font-semibold text-[#173b70] mb-1">
               Email Address
             </label>
 
-            <div className="relative">
-              <Mail
-                size={18}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-              />
-
-              <input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
-              />
-            </div>
+            <input
+              type="email"
+              name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email"
+              required
+              className="w-full h-10 px-3 rounded-lg bg-white/80 border border-blue-200 outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+            />
           </div>
 
           {/* Password */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-xs font-semibold text-[#173b70] mb-1">
               Password
             </label>
 
             <div className="relative">
-              <Lock
-                size={18}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-              />
-
               <input
                 type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
+                name="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
                 required
-                className="w-full pl-10 pr-11 py-3 border border-gray-200 rounded-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
+                className="w-full h-10 px-3 pr-10 rounded-lg bg-white/80 border border-blue-200 outline-none focus:ring-2 focus:ring-blue-400 text-sm"
               />
 
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
               </button>
             </div>
           </div>
 
           {/* Forgot Password */}
-          <div className="flex justify-end">
+          <div className="flex justify-end text-xs">
             <button
               type="button"
               onClick={() => navigate("/forgot-password")}
-              className="text-sm text-blue-600 font-medium hover:text-blue-800"
+              className="text-[#1747b8] font-medium hover:underline"
             >
               Forgot Password?
             </button>
@@ -148,22 +135,24 @@ function LoginR() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-lg bg-gradient-to-r from-[#2563eb] to-[#1747b8] text-white font-semibold shadow-md hover:shadow-lg hover:opacity-95 transition disabled:opacity-60"
+            className="w-full cursor-pointer h-10 rounded-lg bg-gradient-to-r from-[#2563eb] to-[#1747b8] text-white text-sm font-semibold shadow-md hover:opacity-95 transition disabled:opacity-60"
           >
-            {loading ? "Logging in..." : "Login as Recruiter"}
+            {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
-        {/* Register */}
-        <p className="text-center text-sm text-gray-500 mt-6">
-          Don't have a recruiter account?
-          <Link
-            to="/register-recruiter"
-            className="text-blue-600 font-semibold hover:underline"
-          >
-            Sign Up
-          </Link>
-        </p>
+        {/* Register Link */}
+        <div className="mt-4 text-center text-xs text-slate-600">
+          Don't have an account?
+          <div className="flex justify-center gap-3 mt-2">
+            <Link
+              to="/register-recruiter"
+              className="font-semibold text-[#1747b8] hover:underline"
+            >
+              Recruiter Signup
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );

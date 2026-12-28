@@ -53,7 +53,6 @@ module.exports.saveCompanyProfile = async (req, res) => {
       },
       {
         companyName,
-        logo,
         tagline,
         industry,
         website,

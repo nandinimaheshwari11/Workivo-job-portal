@@ -1,18 +1,17 @@
 import {
   Home,
   LayoutDashboard,
-  Plus,
   Briefcase,
   Users,
   UserRound,
-  Building2,
   LogOut,
   X,
 } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+
+import { NavLink, useNavigate } from "react-router-dom";
 import { apiFetch } from "../api";
 import toast from "react-hot-toast";
+
 function CandidateSidebar({ menuOpen, setMenuOpen }) {
   const navigate = useNavigate();
 
@@ -36,94 +35,112 @@ function CandidateSidebar({ menuOpen, setMenuOpen }) {
       console.log(error.message);
     }
   };
+
+  const menuItems = [
+    {
+      name: "Dashboard",
+      path: "/candidate-dashboard",
+      icon: LayoutDashboard,
+    },
+    {
+      name: "Home",
+      path: "/",
+      icon: Home,
+    },
+    {
+      name: "My Applications",
+      path: "/myapplications",
+      icon: Briefcase,
+    },
+    {
+      name: "My Profile",
+      path: "/candidate-profile",
+      icon: UserRound,
+    },
+  ];
+
   return (
     <>
       {/* Mobile Overlay */}
       {menuOpen && (
         <div
-          className="sm:hidden fixed inset-0 bg-black/30 z-40"
+          className="sm:hidden fixed inset-0 bg-black/50 z-40"
           onClick={() => setMenuOpen(false)}
-        ></div>
+        />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`
-          fixed left-0 top-0 z-50 w-60 h-screen bg-white
-          flex flex-col
+        className={`border-r border-white/20 shadow-lg
+          fixed inset-y-0 left-0 z-50 w-60 h-[100dvh]
+          flex flex-col overflow-hidden
+          bg-[#171A45]
+          shadow-xl shadow-slate-900/10
           transition-transform duration-300
           ${menuOpen ? "translate-x-0" : "-translate-x-full"}
           sm:translate-x-0
         `}
       >
         {/* Logo */}
-        <div className="h-16 flex items-center px-6 ">
-          <div className="px-4 py-4 flex items-center">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8]!text-[#ffffff] text-2xl font-bold flex items-center justify-center">
+        <div className="h-20 shrink-0 flex items-center px-5 border-b border-white/10">
+          <div className="flex items-center gap-1">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8] text-white text-xl font-bold flex items-center justify-center shadow-md">
               W
             </div>
-            <span className="text-2xl font-bold text-[#1554c7] ml-0.5">
-              orkivo
-            </span>
+
+            <span className="text-2xl font-bold text-white">orkivo</span>
           </div>
 
           {/* Mobile Close Button */}
           <button
             onClick={() => setMenuOpen(false)}
-            className="ml-auto sm:hidden text-slate-600"
+            className="ml-auto sm:hidden text-white/80 hover:text-white"
           >
             <X size={22} />
           </button>
         </div>
 
-        {/* Menu */}
-        <nav className="flex-1 min-h-0 overflow-y-auto p-4 pb-24 space-y-2">
-          <Link
-            to="/candidate-dashboard"
-            className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
-          >
-            <LayoutDashboard size={19} className="text-blue-600" />
-            <span>Dashboard</span>
-          </Link>
+        {/* Menu Heading */}
+        <div className="px-6 pt-7 pb-3">
+          <p className="text-[11px] font-semibold tracking-[2px] text-slate-400 uppercase">
+            Main Menu
+          </p>
+        </div>
 
-          <Link
-            to="/"
-            className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
-          >
-            <Home size={19} className="text-blue-600" />
-            <span>Home</span>
-          </Link>
+        {/* Navigation */}
+        <nav className="flex-1 min-h-0 overflow-y-auto px-3 space-y-2">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
 
-          <Link
-            to="/myapplications"
-            className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100"
-          >
-            <Briefcase size={19} className="text-blue-600" />
-            <span>My Applicatios</span>
-          </Link>
-
-          <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-800 hover:bg-blue-100">
-            <Users size={19} className="text-blue-600" />
-            <span>Saved Job</span>
-          </a>
-
-          <Link
-            to="/candidate-profile"
-            className="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-800 hover:bg-blue-100"
-          >
-            <UserRound size={19} className="text-blue-600" />
-            <span>My Profile</span>
-          </Link>
+            return (
+              <NavLink
+                key={item.name}
+                to={item.path}
+                end={item.path === "/"}
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? "bg-blue-600 text-white shadow-lg shadow-blue-900/30"
+                      : "text-slate-300 hover:bg-white/10 hover:text-white"
+                  }`
+                }
+              >
+                <Icon size={19} />
+                <span>{item.name}</span>
+              </NavLink>
+            );
+          })}
         </nav>
 
-        {/* Logout */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 border-t border-slate-100 bg-white p-4">
+        {/* Bottom Logout */}
+        <div className="shrink-0 border-t border-white/10 p-4">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50"
+            className="w-full flex cursor-pointer items-center gap-3 px-4 py-3 rounded-xl text-red-300 hover:bg-red-500/15 hover:text-red-200 transition-all duration-200"
           >
             <LogOut size={19} />
-            <span>Logout</span>
+            <span className="text-sm font-medium">Logout</span>
           </button>
         </div>
       </aside>

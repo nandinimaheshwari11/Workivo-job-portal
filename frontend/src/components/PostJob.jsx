@@ -37,7 +37,10 @@ function PostJob() {
             "Content-Type": "application/json",
           },
           credentials: "include",
-          body: JSON.stringify(formData),
+          body: JSON.stringify({
+            ...formData,
+            title: formData.jobTitle,
+          }),
         },
       );
       const data = await response.json();
@@ -73,22 +76,26 @@ function PostJob() {
     }
   };
   return (
-    <div className="min-h-screen ">
+    <div className="min-h-screen bg-[#f4f6fb]">
       {/*Header*/}
       <RecruiterHeader setMenuOpen={setMenuOpen} />
       {/*Sidebar*/}
       <RecruiterSidebar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       {/*Main Content*/}
-      <main className="sm:ml-60 p-4 sm:p-6">
-        {/*post Job contain*/}
-        <div className="bg-white rounded-2xl p-5  sm:p-8">
-          {/*Heading*/}
-          <div className="mb-6  text-center">
-            <h1 className="text-2xl sm:text-4xl font-bold text-slate-900">
+      <main className="sm:ml-60 min-h-screen p-4 sm:p-6 lg:p-8">
+        <div className="max-w-5xl mx-auto">
+          {/* Page Heading */}
+          <div className="mb-7">
+            <p className="text-sm font-semibold tracking-wider text-blue-600">
+              RECRUITER WORKSPACE
+            </p>
+
+            <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-[#202052]">
               Post a New Job
             </h1>
-            <p className="text-sm sm:text-base text-slate-500 mt-1">
-              Creating a job listing and find the right candidates
+
+            <p className="mt-2 text-sm text-slate-500">
+              Create a job listing and find the right candidates.
             </p>
           </div>
           <form onSubmit={handleSumbit}>
@@ -143,14 +150,14 @@ function PostJob() {
               </div>
               {/*Job Type*/}
               <div className="relative">
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm  font-medium text-slate-700 mb-2">
                   Job Type
                 </label>
 
                 <button
                   type="button"
                   onClick={() => setJobTypeOpen(!jobTypeOpen)}
-                  className="w-full border border-slate-300 rounded-lg px-4 py-3 bg-white text-left flex items-center justify-between focus:border-blue-500"
+                  className="w-full bg-[#f4f6fb] border border-slate-300 rounded-lg px-4 py-3 bg-white text-left flex items-center justify-between focus:border-blue-500"
                 >
                   <span
                     className={jobType ? "text-slate-900" : "text-slate-400"}
@@ -273,7 +280,7 @@ function PostJob() {
                 </label>
 
                 <textarea
-                  rows="5"
+                  rows="3"
                   placeholder="Describe the job role, responsibilities..."
                   value={formData.description}
                   onChange={(e) =>
@@ -291,7 +298,7 @@ function PostJob() {
 
                 <textarea
                   name="requirement"
-                  rows="5"
+                  rows="3"
                   placeholder="Enter required skills, qualifications..."
                   value={formData.requirement}
                   onChange={(e) =>

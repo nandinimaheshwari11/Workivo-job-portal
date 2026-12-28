@@ -3,3 +3,30 @@
 body{
   margin: 0;
 }
+.trusted-track {
+  display: flex;
+  width: max-content;
+  animation: trustedScroll 35s linear infinite;
+}
+
+.trusted-group {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  padding-right: 55px;
+  flex-shrink: 0;
+}
+
+.trusted-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes trustedScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}

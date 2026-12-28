@@ -6,30 +6,20 @@ function Footer() {
     <footer className="mt-14 border-t border-blue-100 bg-gradient-to-r from-blue-50 to-white">
       <div className="mx-auto max-w-7xl px-3.5 py-4.5">
         <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
-          {/* Brand */}
-          <div className="text-center sm:text-left">
-            <h2 className="text-2xl font-bold text-[#1554c7]">
-              Workivo<span className="text-blue-400">.</span>
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Find opportunities. Build your future.
-            </p>
+          {/* Logo*/}
+          <div className="flex items-center gap-1">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1747b8] text-white text-xl font-bold flex items-center justify-center shadow-md">
+              W
+            </div>
+
+            <span className="text-2xl font-bold text-[#1554c7]">orkivo</span>
           </div>
 
           {/* Quick Links */}
           <div className="flex gap-6 text-sm font-medium text-slate-600">
-            <Link to="/home" className="transition hover:text-blue-600">
-              Home
-            </Link>
-            <Link to="/about" className="transition hover:text-blue-600">
-              About
-            </Link>
-            <a
-              href="mailto:support@workivo.com"
-              className="transition hover:text-blue-600"
-            >
-              Contact
-            </a>
+            <p className="text-xs text-slate-500">
+              © {new Date().getFullYear()} Workivo. All rights reserved.
+            </p>
           </div>
 
           {/* Social Links */}
@@ -58,13 +48,6 @@ function Footer() {
               <FaInstagram size={17} />
             </a>
           </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="mt-6 border-t border-blue-100 pt-4 text-center">
-          <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} Workivo. All rights reserved.
-          </p>
         </div>
       </div>
     </footer>

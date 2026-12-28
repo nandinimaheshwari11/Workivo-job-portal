@@ -8,7 +8,7 @@ module.exports.createJob = async (req, res) => {
 
   try {
     const job = new Job({
-      title: req.body.jobTitle,
+      title: req.body.title,
       company: req.body.companyName,
       location: req.body.location,
       jobType: req.body.jobType.trim(),

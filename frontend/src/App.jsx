@@ -1,7 +1,6 @@
 import RegisterC from "./components/RegisterC";
-import LoginC from "./components/LoginC";
+import Login from "./components/Login";
 import RegisterR from "./components/RegisterR";
-import LoginR from "./components/LoginR";
 import Home from "./components/Home";
 import RecruiterDashboard from "./components/RecruiterDashboard";
 import PostJob from "./components/PostJob";
@@ -17,6 +16,7 @@ import CompanyProfile from "./components/CompanyProfile";
 import ForgotPassword from "./components/ForgotPassword";
 import ResetPassword from "./components/ResetPassword";
 import { Toaster } from "react-hot-toast";
+import CandidateProfile from "./components/CandidateProfile";
 import ViewCandidateProfile from "./components/ViewCandidateProfile";
 import ViewCompanyProfile from "./components/ViewCompanyProfile";
 function App() {
@@ -36,9 +36,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/LandingPage" element={<LandingPage />} />
         <Route path="/register-candidate" element={<RegisterC />} />
-        <Route path="/login-candidate" element={<LoginC />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/register-recruiter" element={<RegisterR />} />
-        <Route path="/login-recruiter" element={<LoginR />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/recruiter-dashboard" element={<RecruiterDashboard />} />
@@ -52,6 +51,7 @@ function App() {
         <Route path="/edit-job/:id" element={<EditJob />} />
         <Route path="/candidate-dashboard" element={<CandidateDashboard />} />
         <Route path="/myapplications" element={<CandidateApplication />} />
+        <Route path="/candidate-profile" element={<CandidateProfile />} />
         <Route path="/company-profile" element={<CompanyProfile />} />
         <Route
           path="/candidate-profile/:candidateId"

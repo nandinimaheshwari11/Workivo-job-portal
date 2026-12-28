@@ -18,7 +18,7 @@ function LoginR() {
     try {
       setLoading(true);
 
-      const response = await apiFetch("/login", {
+      const response = await apiFetch("/loginRecruiter", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

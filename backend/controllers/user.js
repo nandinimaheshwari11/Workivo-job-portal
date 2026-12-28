@@ -145,6 +145,24 @@ module.exports.loginCommon = async (req, res) => {
     });
   }
 };
+module.exports.logout = (req, res) => {
+  res.clearCookie("accessToken", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+  });
+
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+  });
+
+  return res.status(200).json({
+    success: true,
+    message: "Logout successful",
+  });
+};
 //profile
 module.exports.profile = async (req, res) => {
   try {

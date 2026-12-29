@@ -3,15 +3,17 @@ import RecruiterSidebar from "./RecruiterSidebar";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { MapPin, ChevronDown, Save, IndianRupee, Clock3 } from "lucide-react";
+
 function EditJob() {
   const { id } = useParams();
   const navigate = useNavigate();
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [jobType, setJobType] = useState("");
   const [jobTypeOpen, setJobTypeOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+
   const [formData, setFormData] = useState({
     jobTitle: "",
     companyName: "",
@@ -23,17 +25,15 @@ function EditJob() {
     description: "",
     requirement: "",
   });
+
   useEffect(() => {
     const getJob = async () => {
       setLoading(true);
-      setError("");
 
       try {
         const response = await fetch(
           `https://workivo-backend-myni.onrender.com/jobs/${id}`,
-          {
-            credentials: "include",
-          },
+          { credentials: "include" },
         );
 
         const data = await response.json();
@@ -68,11 +68,18 @@ function EditJob() {
 
     getJob();
   }, [id]);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
   const handleSumbit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setError("");
-    setSuccess("");
+
     try {
       const response = await fetch(
         `https://workivo-backend-myni.onrender.com/jobs/${id}`,
@@ -82,7 +89,6 @@ function EditJob() {
             "Content-Type": "application/json",
           },
           credentials: "include",
-          //old value get use title and comapny name bcz  it is different from model
           body: JSON.stringify({
             ...formData,
             title: formData.jobTitle,
@@ -90,9 +96,11 @@ function EditJob() {
           }),
         },
       );
+
       const data = await response.json();
+
       if (response.ok && data.success) {
-        toast.success("job updated succesfully");
+        toast.success("Job updated successfully");
 
         navigate("/my-jobs", {
           state: {
@@ -104,258 +112,281 @@ function EditJob() {
       }
     } catch (error) {
       console.error("Job update error:", error);
-      toast.error("unable to connect server");
+      toast.error("Unable to connect server");
     } finally {
-      //manage update job
       setLoading(false);
     }
   };
+
+  const inputClass =
+    "w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 placeholder:text-slate-400";
+
+  const labelClass = "mb-2 block text-sm font-semibold text-slate-700";
+
   return (
-    <div className="min-h-screen ">
-      {/*Header*/}
+    <div className="min-h-screen bg-slate-50">
       <RecruiterHeader setMenuOpen={setMenuOpen} />
-      {/*Sidebar*/}
+
       <RecruiterSidebar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-      {/*Main Content*/}
-      <main className="sm:ml-60 p-4 sm:p-6">
-        {/*post Job contain*/}
-        <div className="bg-white rounded-2xl p-5  sm:p-8">
-          {/*Heading*/}
-          <div className="mb-6  text-center">
-            <h1 className="text-2xl sm:text-4xl font-bold text-blue-700">
-              Edit Your Job
-            </h1>
+
+      <main className="p-4 sm:ml-60 sm:p-6 lg:p-8">
+        {/* Top Heading */}
+        <div className="mb-8 text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            Update Job Posting
+          </h1>
+          <p className="mt-2 text-sm text-slate-500">
+            Review and update your job details
+          </p>
+        </div>
+
+        {/* Split Layout */}
+
+        <div className="overflow-visible rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-100 text-center px-5 py-5 sm:px-7">
+            <h2 className="text-lg font-bold text-slate-800">
+              Job Information
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Update the details below and save your changes.
+            </p>
           </div>
-          {error && (
-            <p className="mb-4 text-center text-sm text-red-600">{error}</p>
-          )}
-          <form onSubmit={handleSumbit}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/*Job Title*/}
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Job Title*
-                </label>
-                <input
-                  name="jobTitle"
-                  placeholder="Field name.."
-                  value={formData.jobTitle}
-                  onChange={(e) =>
-                    setFormData({ ...formData, jobTitle: e.target.value })
-                  }
-                  className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus-blue-500"
-                />
-              </div>
-              {/*Company Name */}
 
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Company Name*
-                </label>
-                <input
-                  type="text"
-                  name="companyName"
-                  placeholder="Company Name.."
-                  value={formData.companyName}
-                  onChange={(e) =>
-                    setFormData({ ...formData, companyName: e.target.value })
-                  }
-                  className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus-blue-500"
-                />
-              </div>
+          {loading && !formData.jobTitle ? (
+            <div className="p-12 text-center text-sm text-slate-500">
+              Loading job details...
             </div>
-            {/*Location*/}
-            <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Location*
-                </label>
-                <input
-                  type="text"
-                  placeholder="Location"
-                  value={formData.location}
-                  onChange={(e) =>
-                    setFormData({ ...formData, location: e.target.value })
-                  }
-                  className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus-blue-500"
-                />
-              </div>
-              {/*Job Type*/}
-              <div className="relative">
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Job Type
-                </label>
+          ) : (
+            <form onSubmit={handleSumbit} className="space-y-6 p-5 sm:p-7">
+              {/* Basic Information */}
+              <section>
+                <h3 className="mb-4 text-sm font-bold text-blue-700">
+                  01. Basic Information
+                </h3>
 
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className={labelClass}>Job Title*</label>
+                    <input
+                      name="jobTitle"
+                      required
+                      placeholder="Frontend Developer"
+                      value={formData.jobTitle}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>Company Name*</label>
+                    <input
+                      name="companyName"
+                      required
+                      placeholder="Company name"
+                      value={formData.companyName}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>Location*</label>
+                    <div className="relative">
+                      <MapPin
+                        size={17}
+                        className="absolute left-3 top-3.5 text-slate-400"
+                      />
+                      <input
+                        name="location"
+                        required
+                        placeholder="Job location"
+                        value={formData.location}
+                        onChange={handleChange}
+                        className={`${inputClass} pl-10`}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="relative">
+                    <label className={labelClass}>Job Type*</label>
+
+                    <button
+                      type="button"
+                      onClick={() => setJobTypeOpen(!jobTypeOpen)}
+                      className={`${inputClass} flex items-center justify-between text-left`}
+                    >
+                      <span
+                        className={
+                          jobType ? "text-slate-800" : "text-slate-400"
+                        }
+                      >
+                        {jobType || "Select job type"}
+                      </span>
+                      <ChevronDown size={17} />
+                    </button>
+
+                    {jobTypeOpen && (
+                      <div className="absolute left-0 right-0 z-30 mt-2 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
+                        {[
+                          "Full-Time",
+                          "Part-Time",
+                          "Internship",
+                          "Contract",
+                        ].map((type) => (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => {
+                              setJobType(type);
+                              setFormData({
+                                ...formData,
+                                jobType: type,
+                              });
+                              setJobTypeOpen(false);
+                            }}
+                            className="w-full px-4 py-3 text-left text-sm text-slate-700 hover:bg-blue-50"
+                          >
+                            {type}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </section>
+
+              <div className="border-t border-slate-100" />
+
+              {/* Salary & Experience */}
+              <section>
+                <h3 className="mb-4 text-sm font-bold text-blue-700">
+                  02. Salary & Experience
+                </h3>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className={labelClass}>Salary*</label>
+                    <div className="relative">
+                      <IndianRupee
+                        size={17}
+                        className="absolute left-3 top-3.5 text-slate-400"
+                      />
+                      <input
+                        name="salary"
+                        type="number"
+                        min="0"
+                        required
+                        placeholder="50000"
+                        value={formData.salary}
+                        onChange={handleChange}
+                        className={`${inputClass} pl-10`}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>Experience*</label>
+                    <div className="relative">
+                      <Clock3
+                        size={17}
+                        className="absolute left-3 top-3.5 text-slate-400"
+                      />
+                      <input
+                        name="experience"
+                        required
+                        placeholder="0-2 Years"
+                        value={formData.experience}
+                        onChange={handleChange}
+                        className={`${inputClass} pl-10`}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div className="border-t border-slate-100" />
+
+              {/* Skills */}
+              <section>
+                <h3 className="mb-4 text-sm font-bold text-blue-700">
+                  03. Required Skills
+                </h3>
+
+                <label className={labelClass}>Skills*</label>
+                <input
+                  name="skills"
+                  required
+                  placeholder="React, JavaScript, Node.js"
+                  value={formData.skills}
+                  onChange={handleChange}
+                  className={inputClass}
+                />
+                <p className="mt-2 text-xs text-slate-400">
+                  Separate multiple skills using commas.
+                </p>
+              </section>
+
+              <div className="border-t border-slate-100" />
+
+              {/* Description */}
+              <section>
+                <h3 className="mb-4 text-sm font-bold text-blue-700">
+                  04. Job Description
+                </h3>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label className={labelClass}>Job Description*</label>
+                    <textarea
+                      name="description"
+                      rows="4"
+                      required
+                      placeholder="Describe the job role and responsibilities..."
+                      value={formData.description}
+                      onChange={handleChange}
+                      className={`${inputClass} resize-y`}
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>Requirements*</label>
+                    <textarea
+                      name="requirement"
+                      rows="4"
+                      required
+                      placeholder="Enter required skills and qualifications..."
+                      value={formData.requirement}
+                      onChange={handleChange}
+                      className={`${inputClass} resize-y`}
+                    />
+                  </div>
+                </div>
+              </section>
+              {/* Footer Buttons */}
+              <div className="flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-5 sm:flex-row">
                 <button
                   type="button"
-                  onClick={() => setJobTypeOpen(!jobTypeOpen)}
-                  className="w-full border border-slate-300 rounded-lg px-4 py-3 bg-white text-left flex items-center justify-between focus:border-blue-500"
+                  onClick={() => navigate("/my-jobs")}
+                  className="rounded-lg border border-slate-200 cursor-pointer px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
                 >
-                  <span
-                    className={jobType ? "text-slate-900" : "text-slate-400"}
-                  >
-                    {jobType || "Select job type"}
-                  </span>
-
-                  <span className="text-slate-500">⌄</span>
+                  Cancel
                 </button>
 
-                {jobTypeOpen && (
-                  <div className="absolute left-0 right-0 mt-2 bg-white border border-slate-200 rounded-lg shadow-lg z-20 overflow-hidden">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setJobType("Full-Time");
-                        setFormData({ ...formData, jobType: "Full-Time" });
-                        setJobTypeOpen(false);
-                      }}
-                      className="w-full text-left px-4 py-3 hover:bg-blue-50"
-                    >
-                      Full Time
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setJobType("Part-Time");
-                        setFormData({ ...formData, jobType: "Part-Time" });
-                        setJobTypeOpen(false);
-                      }}
-                      className="w-full text-left px-4 py-3 hover:bg-blue-50"
-                    >
-                      Part Time
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setJobType("Internship");
-                        setFormData({ ...formData, jobType: "Internship" });
-                        setJobTypeOpen(false);
-                      }}
-                      className="w-full text-left px-4 py-3 hover:bg-blue-50"
-                    >
-                      Internship
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setJobType("Contract");
-                        setFormData({ ...formData, jobType: "Contract" });
-                        setJobTypeOpen(false);
-                      }}
-                      className="w-full text-left px-4 py-3 hover:bg-blue-50"
-                    >
-                      Contract
-                    </button>
-                  </div>
-                )}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex items-center justify-center cursor-pointer gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-800 px-7 py-3 text-sm font-semibold text-white shadow-md shadow-blue-100 transition hover:opacity-90 disabled:opacity-60"
+                >
+                  <Save size={17} />
+                  {loading ? "Updating..." : "Save Changes"}
+                </button>
               </div>
-            </div>
-
-            <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/*salary*/}
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Salary*
-                </label>
-                <input
-                  type="text"
-                  placeholder="Salary"
-                  value={formData.salary}
-                  onChange={(e) =>
-                    setFormData({ ...formData, salary: e.target.value })
-                  }
-                  className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus-blue-500"
-                />
-              </div>
-              {/*Experience */}
-
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Experience*
-                </label>
-                <input
-                  name="experience"
-                  type="text"
-                  placeholder="Experience Require"
-                  value={formData.experience}
-                  onChange={(e) =>
-                    setFormData({ ...formData, experience: e.target.value })
-                  }
-                  className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus-blue-500"
-                />
-              </div>
-            </div>
-            {/* Skills Required */}
-            <div className="mt-5">
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Skills Required*
-              </label>
-
-              <input
-                name="skills"
-                type="text"
-                placeholder="e.g. React, JavaScript, Node.js"
-                value={formData.skills}
-                onChange={(e) =>
-                  setFormData({ ...formData, skills: e.target.value })
-                }
-                className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500"
-              />
-            </div>
-            {/* Description & Requirements */}
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/* Job Description */}
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Job Description*
-                </label>
-
-                <textarea
-                  name="description"
-                  rows="5"
-                  placeholder="Describe the job role, responsibilities..."
-                  value={formData.description}
-                  onChange={(e) =>
-                    setFormData({ ...formData, description: e.target.value })
-                  }
-                  className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500 resize-none"
-                ></textarea>
-              </div>
-
-              {/* Requirements */}
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Requirements*
-                </label>
-
-                <textarea
-                  name="requirement"
-                  rows="5"
-                  placeholder="Enter required skills, qualifications..."
-                  value={formData.requirement}
-                  onChange={(e) =>
-                    setFormData({ ...formData, requirement: e.target.value })
-                  }
-                  className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500 resize-none"
-                ></textarea>
-              </div>
-            </div>
-            <div className="mt-6 flex justify-center">
-              <button
-                type="submit"
-                disabled={loading}
-                className="hover:bg-green-600 bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg"
-              >
-                {loading ? "Updating..." : "Update Job"}
-              </button>
-            </div>
-          </form>
+            </form>
+          )}
         </div>
       </main>
     </div>
   );
 }
+
 export default EditJob;

@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BriefcaseBusiness, MapPin, Search } from "lucide-react";
+import { BriefcaseBusiness, Pencil, Trash2 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 import RecruiterSidebar from "./RecruiterSidebar";
 import { apiFetch } from "../api";
 
 function MyJobs() {
   const navigate = useNavigate();
+
   const [error, setError] = useState("");
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchTitle, setSearchTitle] = useState("");
 
   useEffect(() => {
     const getJobs = async () => {
@@ -22,10 +22,11 @@ function MyJobs() {
         if (response.ok && data.success) {
           setJobs(data.jobs || []);
         } else {
-          console.log(data.message || "Unable to fetch jobs");
+          setError(data.message || "Unable to fetch jobs");
         }
       } catch (error) {
         console.log(error.message);
+        setError("Unable to connect server");
       } finally {
         setLoading(false);
       }
@@ -33,6 +34,7 @@ function MyJobs() {
 
     getJobs();
   }, []);
+
   const handleDelete = async (id) => {
     try {
       const response = await apiFetch(`/jobs/${id}`, {
@@ -53,167 +55,129 @@ function MyJobs() {
     }
   };
 
-  const handleSearch = async () => {
-    if (!searchTitle.trim()) {
-      setError("Please enter a job title");
-      return;
-    }
-
-    try {
-      const response = await apiFetch(
-        `/jobs/search?title=${encodeURIComponent(searchTitle.trim())}`,
-        {
-          method: "GET",
-        },
-      );
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setJobs(data.jobs || []);
-        setError("");
-      } else {
-        setJobs([]);
-        setError(data.message || "Job Not Found");
-      }
-    } catch (error) {
-      console.error("Job Search error:", error);
-      setError("Unable to connect server");
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#f7fbff]">
       <RecruiterHeader setMenuOpen={setMenuOpen} />
 
       <RecruiterSidebar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
-      <main className="p-4 sm:ml-60 sm:p-6">
-        {/* Page heading */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900">My Jobs</h1>
-            <p className="mt-2 text-sm text-slate-500">
-              View and manage all your job postings.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2 lg:flex-row">
-          <div className="flex flex-1 items-center gap-3 rounded-xl border border-blue-400 px-4 py-3">
-            <input
-              type="text"
-              placeholder="Search Job by Title..."
-              value={searchTitle}
-              onChange={(e) => setSearchTitle(e.target.value)}
-              className="w-full bg-transparent text-sm outline-none"
-            />
-          </div>
-          <button
-            onClick={(e) => {
-              handleSearch();
-            }}
-            className="flex items-center cursor-pointer justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3 font-semibold text-white hover:bg-blue-700"
-          >
-            <Search className="h-5 w-5" />
-            Search
-          </button>
-        </div>
-        <br />
-        {/* Job count */}
-        {!loading && (
-          <p className="mb-4 text-sm text-slate-600">
-            Total jobs: <span className="font-bold">{jobs.length}</span>
+      <main className="p-4 sm:ml-60 sm:p-6 lg:p-8">
+        {/* Page Heading */}
+        <div className="mb-7 flex flex-col items-center justify-center text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#202052]">
+            My Jobs
+          </h1>
+          <p className="mt-2 text-sm text-slate-500">
+            View and manage all your job postings.
           </p>
+        </div>
+        {/* Error */}
+        {error && (
+          <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+            {error}
+          </div>
         )}
 
         {/* Loading */}
         {loading ? (
-          <p className="rounded-xl bg-white p-8 text-center text-slate-500">
+          <div className="rounded-xl border border-slate-200 bg-white p-10 text-center text-slate-500 shadow-sm">
             Loading your jobs...
-          </p>
+          </div>
         ) : jobs.length === 0 ? (
-          /* Empty state */
-          <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-            <BriefcaseBusiness size={42} className="mx-auto text-slate-400" />
+          /* Empty State */
+          <div className="rounded-xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+            <BriefcaseBusiness size={45} className="mx-auto text-blue-400" />
             <h2 className="mt-4 text-lg font-bold text-slate-800">
               No jobs posted yet
             </h2>
             <p className="mt-2 text-sm text-slate-500">
               Your job postings will appear here.
             </p>
+            <button
+              onClick={() => navigate("/post-job")}
+              className="mt-5 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+            >
+              Post Your First Job
+            </button>
           </div>
         ) : (
-          /* All job cards */
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            {jobs.map((job) => (
-              <div
-                key={job._id}
-                onClick={() =>
-                  navigate(`/jobs/${job._id}`, {
-                    state: { from: "/my-jobs" },
-                  })
-                }
-                className="cursor-pointer rounded-xl border border-blue-100 bg-white p-5 shadow-sm transition hover:shadow-md"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
-                    <BriefcaseBusiness size={24} />
-                  </div>
+          /* Jobs Table */
+          <div className="overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm">
+            <div className="border-b border-slate-100 px-5 py-4">
+              <h2 className="font-bold text-slate-800">All Job Postings</h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Manage your posted jobs from here.
+              </p>
+            </div>
 
-                  <div className="min-w-0 flex-1">
-                    <h2 className="break-words text-lg font-bold text-slate-800">
-                      {job.title}
-                    </h2>
-                    <p className="mt-1 text-sm text-slate-500">{job.company}</p>
-                  </div>
-                </div>
+            <div className="overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[650px] text-left">
+                  <thead>
+                    <tr className="bg-blue-50 text-sm text-slate-600">
+                      <th className="px-6 py-4 font-semibold">Job Position</th>
+                      <th className="px-6 py-4 font-semibold">Posted Date</th>
+                      <th className="px-6 py-4 text-center font-semibold">
+                        Edit
+                      </th>
+                      <th className="px-6 py-4 text-center font-semibold">
+                        Delete
+                      </th>
+                    </tr>
+                  </thead>
 
-                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
-                  <span>
-                    <MapPin size={16} className="mr-1 inline" />
-                    {job.location}
-                  </span>
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
-                    {job.jobType}
-                  </span>
-                </div>
+                  <tbody className="divide-y divide-slate-100">
+                    {jobs.map((job) => (
+                      <tr
+                        key={job._id}
+                        className="hover:bg-blue-50/40 transition"
+                      >
+                        <td className="px-6 py-5">
+                          <div className="flex items-center gap-3">
+                            <span className="font-semibold text-voilet-400">
+                              {job.title}
+                            </span>
+                          </div>
+                        </td>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-                  <p className="font-semibold text-slate-800">
-                    {job.salary ? `₹${job.salary}` : "Not disclosed"}
-                  </p>
+                        <td className="px-6 py-5 text-sm text-slate-600">
+                          {job.createdAt
+                            ? new Date(job.createdAt).toLocaleDateString(
+                                "en-IN",
+                                {
+                                  day: "2-digit",
+                                  month: "short",
+                                  year: "numeric",
+                                },
+                              )
+                            : "Recently posted"}
+                        </td>
 
-                  <p className="text-xs text-slate-400">
-                    {job.createdAt
-                      ? `Posted ${new Date(job.createdAt).toLocaleDateString("en-IN")}`
-                      : "Recently posted"}
-                  </p>
-                </div>
+                        <td className="px-6 py-5 text-center">
+                          <button
+                            onClick={() => navigate(`/edit-job/${job._id}`)}
+                            className="inline-flex items-center gap-2 rounded-lg border border-blue-200 cursor-pointer bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+                          >
+                            <Pencil size={15} />
+                            Edit
+                          </button>
+                        </td>
 
-                <div className="mt-2 flex justify-end gap-3 boader-t border-gray-200 pt-4">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate(`/edit-job/${job._id}`);
-                    }}
-                    className="rounded-lg border-blue-600 px-4 py-2 text-sm font-semibold text-green-600 bg-blue-50 hover:bg-blue-100 cursor-pointer"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handleDelete(job._id);
-                    }}
-                    className="rounded-lg border-blue-600 px-4 py-2 text-sm font-semibold text-red-600 bg-blue-50  hover:bg-blue-100 cursor-pointer"
-                  >
-                    Delete
-                  </button>
-                </div>
+                        <td className="px-6 py-5 text-center">
+                          <button
+                            onClick={() => handleDelete(job._id)}
+                            className="inline-flex items-center cursor-pointer gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-100"
+                          >
+                            <Trash2 size={15} />
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            ))}
+            </div>
           </div>
         )}
       </main>

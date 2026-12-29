@@ -509,7 +509,7 @@ function CompanyProfile() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#1747b8] px-8 py-3.5 text-sm font-bold text-white shadow-lg hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full cursor-pointer sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#1747b8] px-8 py-3.5 text-sm font-bold text-white shadow-lg hover:opacity-90 transition disabled:opacity-50 "
               >
                 <Save size={18} />
                 {loading ? "Saving Profile..." : "Save Profile"}

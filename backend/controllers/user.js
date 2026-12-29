@@ -2,8 +2,10 @@ const User = require("../models/user");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const { Resend } = require("resend");
+const Company = require("../models/company");
 //create connection to send email
 const resend = new Resend(process.env.RESEND_API_KEY);
+const cloudinary = require("../config/cloudinary");
 
 module.exports.registerUser = async (req, res) => {
   try {
@@ -531,7 +533,6 @@ module.exports.uploadProfilePhoto = async (req, res) => {
   }
 };
 //Upload company photo
-const Company = require("../models/company");
 module.exports.uploadCompanyLogo = async (req, res) => {
   try {
     if (!req.file) {
@@ -541,11 +542,21 @@ module.exports.uploadCompanyLogo = async (req, res) => {
       });
     }
 
-    const logoPath = `/uploads/${req.file.filename}`;
+    const uploadedImage = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        { folder: "workivo/company-logos" },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        },
+      );
+
+      stream.end(req.file.buffer);
+    });
 
     const company = await Company.findOneAndUpdate(
       { recruiter: req.userId },
-      { $set: { logo: logoPath } },
+      { $set: { logo: uploadedImage.secure_url } },
       { new: true },
     );
 

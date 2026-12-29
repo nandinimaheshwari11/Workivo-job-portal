@@ -160,13 +160,6 @@ function JobDetails() {
 
             <span className="text-2xl font-bold text-[#1554c7]">orkivo</span>
           </div>
-
-          <button
-            onClick={() => navigate(-1)}
-            className="text-sm font-semibold text-[#1747b8] hover:text-blue-600"
-          >
-            Back
-          </button>
         </div>
       </header>
 
@@ -233,8 +226,7 @@ function JobDetails() {
                   <div className="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden shadow-md">
                     {companyProfile?.logo ? (
                       <img
-                        src={companyProfile.logo}
-                        alt={companyName}
+                        src={job.companyLogo}
                         className="w-full h-full object-contain rounded-lg"
                       />
                     ) : (

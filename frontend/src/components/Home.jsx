@@ -421,7 +421,7 @@ function Home() {
                     <div className="w-12 h-12 shrink-0 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center overflow-hidden">
                       {job.companyLogo ? (
                         <img
-                          src={`https://workivo-backend-myni.onrender.com${job.companyLogo}`}
+                          src={job.companyLogo}
                           alt="Company Profile"
                           className="w-full h-full object-cover"
                         />
@@ -429,7 +429,6 @@ function Home() {
                         <Briefcase className="w-6 h-6 text-blue-600" />
                       )}
                     </div>
-
                     {/* Job Title */}
                     <h3 className="text-lg font-bold text-[#202052] truncate">
                       {job.title}

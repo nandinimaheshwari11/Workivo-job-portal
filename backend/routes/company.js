@@ -3,7 +3,7 @@ const router = express.Router();
 
 const auth = require("../middleware/auth");
 const recruiterAuth = require("../middleware/recruiterAuth");
-const upload = require("../middleware/upload");
+const upload = require("../middleware/companyMemoryUpload");
 
 const {
   getCompanyProfile,

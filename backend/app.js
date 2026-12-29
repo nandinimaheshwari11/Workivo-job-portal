@@ -15,7 +15,7 @@ const cookieParser = require("cookie-parser");
 const jobRouter = require("./routes/job");
 const applicationRouter = require("./routes/application");
 const company = require("./routes/company");
-
+const path = require("path");
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("mongodb connected"))
@@ -37,7 +37,7 @@ app.use(
 
 app.use(express.json());
 // Serve uploaded files
-app.use("/uploads", express.static("uploads"));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 //read jwt
 app.use(cookieParser());
 //call router

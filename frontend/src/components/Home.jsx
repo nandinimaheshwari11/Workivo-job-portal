@@ -421,7 +421,7 @@ function Home() {
                     <div className="w-12 h-12 shrink-0 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center overflow-hidden">
                       {job.companyLogo ? (
                         <img
-                          src={job.companyLogo}
+                          src={`https://workivo-backend-myni.onrender.com${job.companyLogo}`}
                           alt="Company Profile"
                           className="w-full h-full object-cover"
                         />

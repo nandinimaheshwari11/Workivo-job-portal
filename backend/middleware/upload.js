@@ -2,7 +2,7 @@ const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 
-const uploadDir = "uploads";
+const uploadDir = path.join(__dirname, "..", "uploads");
 
 // Create uploads folder if it does not exist
 if (!fs.existsSync(uploadDir)) {

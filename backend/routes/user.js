@@ -4,9 +4,10 @@ const controller = require("../controllers/user");
 const validate = require("../middleware/validate");
 const auth = require("../middleware/auth");
 const { registerSchema, loginSchema } = require("../schemas/user");
-const upload = require("../middleware/upload");
 const recruiterAuth = require("../middleware/recruiterAuth");
 const userController = require("../controllers/userController");
+const resumeUpload = require("../middleware/resumeMemoryUpload");
+const photoUpload = require("../middleware/profilePhotoMemoryUpload");
 
 router.post("/registerUser", validate(registerSchema), controller.registerUser);
 router.post(
@@ -33,16 +34,17 @@ router.put("/profile", auth, controller.updateProfile);
 router.post(
   "/profile/photo",
   auth,
-  upload.single("photo"),
+  photoUpload.single("photo"),
   controller.uploadProfilePhoto,
 );
 
 router.post(
   "/profile/resume",
   auth,
-  upload.single("resume"),
+  resumeUpload.single("resume"),
   controller.uploadProfileResume,
 );
+
 router.post("/refresh", controller.refresh);
 router.post("/forgot-password", controller.forgotPassword);
 router.post("/reset-password/:token", controller.resetPassword);

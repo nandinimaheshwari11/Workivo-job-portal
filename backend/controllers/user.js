@@ -494,6 +494,7 @@ module.exports.updateProfile = async (req, res) => {
     });
   }
 };
+
 // Upload Candidate Profile Photo
 module.exports.uploadProfilePhoto = async (req, res) => {
   try {
@@ -504,11 +505,25 @@ module.exports.uploadProfilePhoto = async (req, res) => {
       });
     }
 
-    const photoPath = `/uploads/${req.file.filename}`;
+    // Upload photo to Cloudinary
+    const uploadedPhoto = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: "workivo/profile-photos",
+          resource_type: "image",
+        },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        },
+      );
+
+      stream.end(req.file.buffer);
+    });
 
     const user = await User.findOneAndUpdate(
       { _id: req.userId, role: "candidate" },
-      { $set: { photo: photoPath } },
+      { $set: { photo: uploadedPhoto.secure_url } },
       { new: true },
     ).select("-password");
 
@@ -526,12 +541,14 @@ module.exports.uploadProfilePhoto = async (req, res) => {
     });
   } catch (error) {
     console.log("Photo Upload Error:", error);
+
     res.status(500).json({
       success: false,
       message: "Photo upload failed",
     });
   }
 };
+
 //Upload company photo
 module.exports.uploadCompanyLogo = async (req, res) => {
   try {
@@ -583,6 +600,7 @@ module.exports.uploadCompanyLogo = async (req, res) => {
 };
 
 // Upload Candidate Resume
+
 module.exports.uploadProfileResume = async (req, res) => {
   try {
     if (!req.file) {
@@ -592,11 +610,27 @@ module.exports.uploadProfileResume = async (req, res) => {
       });
     }
 
-    const resumePath = `/uploads/${req.file.filename}`;
+    // Upload resume to Cloudinary
+    const uploadedResume = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: "workivo/resumes",
+          resource_type: "raw",
+          use_filename: true,
+          unique_filename: true,
+        },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        },
+      );
+
+      stream.end(req.file.buffer);
+    });
 
     const user = await User.findOneAndUpdate(
       { _id: req.userId, role: "candidate" },
-      { $set: { resume: resumePath } },
+      { $set: { resume: uploadedResume.secure_url } },
       { new: true },
     ).select("-password");
 
@@ -614,6 +648,7 @@ module.exports.uploadProfileResume = async (req, res) => {
     });
   } catch (error) {
     console.log("Resume Upload Error:", error);
+
     res.status(500).json({
       success: false,
       message: "Resume upload failed",

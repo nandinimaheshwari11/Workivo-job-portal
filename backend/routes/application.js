@@ -29,5 +29,5 @@ router.put(
   recruiterAuth,
   controller.updateApplicationStatus,
 );
-router.delete("/:id", auth, controller.withdrawApplication);
+router.delete("/:id", auth, userAuth, controller.candidateWithdraw);
 module.exports = router;

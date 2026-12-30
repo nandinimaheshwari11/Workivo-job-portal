@@ -251,7 +251,7 @@ function CandidateProfile() {
                         <img
                           src={
                             profile.photo
-                              ? `${BACKEND_URL}${profile.photo}`
+                              ? profile.photo
                               : "/default-profile.png"
                           }
                           alt="Profile"
